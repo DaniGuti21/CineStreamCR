@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CineStreamCR.BLL/CineStreamCR.BLL.csproj" Id="df27f80d-3451-4174-b060-e5506bc8fce0" />
+  <Project Path="CineStreamCR.DAL/CineStreamCR.DAL.csproj" Id="3e62e1e3-e5b1-4efd-9e58-3353563fe397" />
+  <Project Path="CineStreamCR/CineStreamCR.csproj" />
+</Solution>

@@ -1,0 +1,103 @@
+﻿@model CineStreamCR.Models.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Iniciar sesión - CineStream CR</title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body class="pagina-login">
+
+    <header class="encabezado-login">
+        <div class="logo-login">
+            CineStream <span>CR</span>
+        </div>
+    </header>
+
+    <main class="contenido-login">
+
+        <section class="caja-login">
+
+            <h1>Iniciar sesión</h1>
+
+            <p class="texto-login">
+                Ingresa con tu usuario o correo.
+            </p>
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="mensaje-exito">
+                    @TempData["Mensaje"]
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="mensaje-error">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Login"
+                  asp-action="Index"
+                  method="post">
+
+                <div class="campo-login">
+                    <label asp-for="UsuarioCorreo">
+                        Usuario o correo
+                    </label>
+
+                    <input asp-for="UsuarioCorreo"
+                           placeholder="Digite su usuario o correo" />
+
+                    <span asp-validation-for="UsuarioCorreo"></span>
+                </div>
+
+                <div class="campo-login">
+                    <label asp-for="Contrasena">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Contrasena"
+                           type="password"
+                           placeholder="Digite su contraseña" />
+
+                    <span asp-validation-for="Contrasena"></span>
+                </div>
+
+                <button type="submit"
+                        class="boton-login">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <div class="enlace-login">
+                <span>¿No tienes cuenta?</span>
+
+                <a asp-controller="Login"
+                   asp-action="Registro">
+                    Registrarse
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+</html>

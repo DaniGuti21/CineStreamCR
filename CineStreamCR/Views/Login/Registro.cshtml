@@ -1,0 +1,119 @@
+﻿@model CineStreamCR.Models.RegistroViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Registro - CineStream CR</title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body class="pagina-login">
+
+    <header class="encabezado-login">
+        <div class="logo-login">
+            CineStream <span>CR</span>
+        </div>
+    </header>
+
+    <main class="contenido-login">
+
+        <section class="caja-login caja-registro">
+
+            <h1>Crear cuenta</h1>
+
+            <p class="texto-login">
+                Complete los datos para registrarse.
+            </p>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="mensaje-error">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Login"
+                  asp-action="Registro"
+                  method="post">
+
+                <div class="campo-login">
+                    <label asp-for="Nombre">
+                        Nombre
+                    </label>
+
+                    <input asp-for="Nombre"
+                           placeholder="Digite su nombre" />
+
+                    <span asp-validation-for="Nombre"></span>
+                </div>
+
+                <div class="campo-login">
+                    <label asp-for="UsuarioNombre">
+                        Usuario
+                    </label>
+
+                    <input asp-for="UsuarioNombre"
+                           placeholder="Digite un usuario" />
+
+                    <span asp-validation-for="UsuarioNombre"></span>
+                </div>
+
+                <div class="campo-login">
+                    <label asp-for="Correo">
+                        Correo
+                    </label>
+
+                    <input asp-for="Correo"
+                           type="email"
+                           placeholder="Digite su correo" />
+
+                    <span asp-validation-for="Correo"></span>
+                </div>
+
+                <div class="campo-login">
+                    <label asp-for="Contrasena">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Contrasena"
+                           type="password"
+                           placeholder="Digite una contraseña" />
+
+                    <span asp-validation-for="Contrasena"></span>
+                </div>
+
+                <button type="submit"
+                        class="boton-login">
+                    Guardar
+                </button>
+
+            </form>
+
+            <div class="enlace-login">
+                <span>¿Ya tienes cuenta?</span>
+
+                <a asp-controller="Login"
+                   asp-action="Index">
+                    Volver al login
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+</html>

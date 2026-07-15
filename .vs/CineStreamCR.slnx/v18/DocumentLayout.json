@@ -1,0 +1,302 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|solutionrelative:cinestreamcr\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr\\views\\catalogo\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|solutionrelative:cinestreamcr\\views\\catalogo\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|solutionrelative:cinestreamcr\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr\\views\\login\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|solutionrelative:cinestreamcr\\views\\login\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|solutionrelative:cinestreamcr\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E59BF490-224C-15C7-427C-67D597970A22}|CineStreamCR\\CineStreamCR.csproj|solutionrelative:cinestreamcr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\watchlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\watchlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\watchlistpelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\watchlistpelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\peliculagenero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\peliculagenero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\pelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\pelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\genero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\genero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\director.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\director.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\actorpelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\actorpelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\models\\actor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\models\\actor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|c:\\users\\danie\\source\\repos\\cinestreamcr\\cinestreamcr.dal\\migrations\\20260715000148_crearcatalogopeliculas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E62E1E3-E5B1-4EFD-9E58-3353563FE397}|CineStreamCR.DAL\\CineStreamCR.DAL.csproj|solutionrelative:cinestreamcr.dal\\migrations\\20260715000148_crearcatalogopeliculas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Registro.cshtml",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Login\\Registro.cshtml",
+              "RelativeDocumentMoniker": "CineStreamCR\\Views\\Login\\Registro.cshtml",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Login\\Registro.cshtml",
+              "RelativeToolTip": "CineStreamCR\\Views\\Login\\Registro.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAQwHYAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-15T01:05:03.724Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Login\\Index.cshtml",
+              "RelativeDocumentMoniker": "CineStreamCR\\Views\\Login\\Index.cshtml",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Login\\Index.cshtml",
+              "RelativeToolTip": "CineStreamCR\\Views\\Login\\Index.cshtml",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAQwGYAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-15T01:04:38.363Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "CineStreamCR\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "CineStreamCR\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAUwD8AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-15T00:30:11.728Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Program.cs",
+              "RelativeDocumentMoniker": "CineStreamCR\\Program.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Program.cs",
+              "RelativeToolTip": "CineStreamCR\\Program.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwCYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-15T00:10:00.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "CineStreamCR\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "CineStreamCR\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAACEBAAAAAAAAAAAUwC8BAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-07-15T00:05:40.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Catalogo\\Index.cshtml",
+              "RelativeDocumentMoniker": "CineStreamCR\\Views\\Catalogo\\Index.cshtml",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR\\Views\\Catalogo\\Index.cshtml",
+              "RelativeToolTip": "CineStreamCR\\Views\\Catalogo\\Index.cshtml",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAQwF0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-15T00:05:31.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "20260715000148_CrearCatalogoPeliculas.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Migrations\\20260715000148_CrearCatalogoPeliculas.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Migrations\\20260715000148_CrearCatalogoPeliculas.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Migrations\\20260715000148_CrearCatalogoPeliculas.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Migrations\\20260715000148_CrearCatalogoPeliculas.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-15T00:01:48.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "WatchListPelicula.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\WatchListPelicula.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\WatchListPelicula.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\WatchListPelicula.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\WatchListPelicula.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:59:52.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WatchList.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\WatchList.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\WatchList.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\WatchList.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\WatchList.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:59:46.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Calificacion.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Calificacion.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\Calificacion.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Calificacion.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\Calificacion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:59:39.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAQwC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:58:55.822Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PeliculaGenero.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\PeliculaGenero.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\PeliculaGenero.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\PeliculaGenero.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\PeliculaGenero.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:58:40.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ActorPelicula.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\ActorPelicula.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\ActorPelicula.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\ActorPelicula.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\ActorPelicula.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:57:42.71Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Pelicula.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Pelicula.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\Pelicula.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Pelicula.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\Pelicula.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAxwB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:57:34.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Genero.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Genero.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\Genero.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Genero.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\Genero.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:57:27.852Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Actor.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Actor.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\Actor.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Actor.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\Actor.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwBAAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:57:20.174Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Director.cs",
+              "DocumentMoniker": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Director.cs",
+              "RelativeDocumentMoniker": "CineStreamCR.DAL\\Models\\Director.cs",
+              "ToolTip": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\Models\\Director.cs",
+              "RelativeToolTip": "CineStreamCR.DAL\\Models\\Director.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAA1wBMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T23:57:07.128Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

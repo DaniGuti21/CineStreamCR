@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - CineStream CR</title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body class="pagina-catalogo">
+
+    <header class="barra-catalogo">
+
+        <div class="logo-catalogo">
+            CineStream <span>CR</span>
+        </div>
+
+        <nav class="menu-catalogo">
+            <a asp-controller="Catalogo"
+               asp-action="Index">
+                Inicio
+            </a>
+
+            <a href="#">
+                Películas
+            </a>
+
+            <a href="#">
+                Mi lista
+            </a>
+        </nav>
+
+        <div class="usuario-catalogo">
+            Hola, @Context.Session.GetString("UsuarioNombre")
+
+            <a asp-controller="Login"
+               asp-action="CerrarSesion">
+                Salir
+            </a>
+        </div>
+
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="footer-catalogo">
+        CineStream CR - 2026
+    </footer>
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

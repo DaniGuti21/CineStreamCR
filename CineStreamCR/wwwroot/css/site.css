@@ -1,0 +1,306 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* LOGIN Y REGISTRO */
+
+.pagina-login {
+    min-height: 100vh;
+    background-color: #101010;
+    color: white;
+}
+
+.encabezado-login {
+    padding: 25px 6%;
+}
+
+.logo-login {
+    color: #e50914;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+    .logo-login span {
+        color: white;
+    }
+
+.contenido-login {
+    min-height: calc(100vh - 85px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.caja-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 8px;
+    background-color: #1d1d1d;
+}
+
+.caja-registro {
+    max-width: 460px;
+}
+
+.caja-login h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.texto-login {
+    margin-bottom: 25px;
+    color: #aaaaaa;
+}
+
+.campo-login {
+    margin-bottom: 18px;
+}
+
+    .campo-login label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .campo-login input {
+        width: 100%;
+        height: 47px;
+        padding: 0 13px;
+        border: 1px solid #444444;
+        border-radius: 5px;
+        outline: none;
+        background-color: #292929;
+        color: white;
+    }
+
+        .campo-login input:focus {
+            border-color: #e50914;
+        }
+
+    .campo-login span {
+        display: block;
+        margin-top: 5px;
+        color: #ff7474;
+        font-size: 13px;
+    }
+
+.boton-login {
+    width: 100%;
+    height: 47px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e50914;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .boton-login:hover {
+        background-color: #c40812;
+    }
+
+.enlace-login {
+    margin-top: 22px;
+    color: #aaaaaa;
+    text-align: center;
+}
+
+    .enlace-login a {
+        margin-left: 5px;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .enlace-login a:hover {
+            color: #e50914;
+        }
+
+.mensaje-error {
+    margin-bottom: 18px;
+    padding: 11px;
+    border-radius: 5px;
+    background-color: #5a1c1c;
+    color: #ffc3c3;
+}
+
+.mensaje-exito {
+    margin-bottom: 18px;
+    padding: 11px;
+    border-radius: 5px;
+    background-color: #194b2b;
+    color: #bdeaca;
+}
+
+/* CATÁLOGO */
+
+.pagina-catalogo {
+    min-height: 100vh;
+    background-color: #151515;
+    color: white;
+}
+
+.barra-catalogo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 5%;
+    background-color: #202020;
+}
+
+.logo-catalogo {
+    color: #e50914;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+    .logo-catalogo span {
+        color: white;
+    }
+
+.menu-catalogo {
+    display: flex;
+    gap: 20px;
+}
+
+    .menu-catalogo a {
+        color: white;
+        text-decoration: none;
+    }
+
+        .menu-catalogo a:hover {
+            color: #e50914;
+        }
+
+.usuario-catalogo {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+    .usuario-catalogo a {
+        margin-left: 10px;
+        color: #e50914;
+        text-decoration: none;
+    }
+
+.contenedor-catalogo {
+    padding: 35px 5% 60px;
+}
+
+    .contenedor-catalogo h1 {
+        margin-bottom: 25px;
+    }
+
+.filtros-catalogo {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+    .filtros-catalogo input,
+    .filtros-catalogo select {
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid #444444;
+        border-radius: 4px;
+        background-color: #252525;
+        color: white;
+    }
+
+.lista-peliculas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.pelicula {
+    padding: 15px;
+    border-radius: 7px;
+    background-color: #242424;
+}
+
+.poster-pelicula {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    background-color: #555555;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.pelicula h3 {
+    margin-bottom: 10px;
+}
+
+.pelicula p {
+    margin: 6px 0;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.pelicula button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #e50914;
+    color: white;
+    cursor: pointer;
+}
+
+    .pelicula button:hover {
+        background-color: #c40812;
+    }
+
+.footer-catalogo {
+    padding: 20px;
+    background-color: #202020;
+    color: #888888;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .lista-peliculas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .barra-catalogo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .menu-catalogo {
+        flex-wrap: wrap;
+    }
+
+    .filtros-catalogo {
+        flex-direction: column;
+    }
+
+    .lista-peliculas {
+        grid-template-columns: 1fr;
+    }
+
+    .caja-login {
+        padding: 28px 20px;
+    }
+}

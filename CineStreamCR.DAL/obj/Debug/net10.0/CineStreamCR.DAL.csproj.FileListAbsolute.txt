@@ -1,0 +1,14 @@
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\bin\Debug\net10.0\CineStreamCR.DAL.deps.json
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\bin\Debug\net10.0\CineStreamCR.DAL.runtimeconfig.json
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\bin\Debug\net10.0\CineStreamCR.DAL.dll
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\bin\Debug\net10.0\CineStreamCR.DAL.pdb
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.csproj.AssemblyReference.cache
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.AssemblyInfoInputs.cache
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.AssemblyInfo.cs
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.csproj.CoreCompileInputs.cache
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.dll
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\refint\CineStreamCR.DAL.dll
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.pdb
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\CineStreamCR.DAL.genruntimeconfig.cache
+C:\Users\danie\source\repos\CineStreamCR\CineStreamCR.DAL\obj\Debug\net10.0\ref\CineStreamCR.DAL.dll

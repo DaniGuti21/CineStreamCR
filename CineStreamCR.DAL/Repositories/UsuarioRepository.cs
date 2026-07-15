@@ -1,0 +1,38 @@
+﻿using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CineStreamCR.DAL.Repositories
+{
+    public class UsuarioRepository
+    {
+        private readonly AppDbContext _context;
+
+        public UsuarioRepository(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<bool> ExisteUsuario(
+            string usuarioNombre,
+            string correo)
+        {
+            return await _context.Usuarios.AnyAsync(u =>
+                u.UsuarioNombre == usuarioNombre ||
+                u.Correo == correo);
+        }
+
+        public async Task AgregarUsuario(Usuario usuario)
+        {
+            _context.Usuarios.Add(usuario);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<Usuario?> BuscarUsuario(string usuarioCorreo)
+        {
+            return await _context.Usuarios.FirstOrDefaultAsync(u =>
+                u.UsuarioNombre == usuarioCorreo ||
+                u.Correo == usuarioCorreo);
+        }
+    }
+}
