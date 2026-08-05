@@ -1,0 +1,73 @@
+﻿@model List<CineStreamCR.DAL.Models.Pelicula>
+
+@{
+    ViewData["Title"] = "Administrar películas";
+}
+
+<div class="contenedor-admin">
+
+    <div class="encabezado-admin">
+        <h1>Administrar películas</h1>
+
+        <a asp-action="Crear" class="boton-admin">
+            Agregar película
+        </a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="mensaje-exito">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <table class="tabla-admin">
+
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Año</th>
+                <th>Duración</th>
+                <th>Calificación</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var pelicula in Model)
+            {
+                <tr>
+
+                    <td>@pelicula.Titulo</td>
+
+                    <td>@pelicula.Anio</td>
+
+                    <td>@pelicula.DuracionMinutos min</td>
+
+                    <td>@pelicula.Calificacion</td>
+
+                    <td>
+
+                        <a asp-action="Editar"
+                           asp-route-id="@pelicula.PeliculaId"
+                           class="boton-pequeno">
+                            Editar
+                        </a>
+
+                        <a asp-action="Eliminar"
+                           asp-route-id="@pelicula.PeliculaId"
+                           class="boton-pequeno rojo">
+                            Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

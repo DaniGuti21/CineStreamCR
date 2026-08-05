@@ -1,0 +1,48 @@
+﻿@model CineStreamCR.DAL.Models.Genero
+
+@{
+    ViewData["Title"] = "Eliminar género";
+}
+
+<div class="contenedor-admin">
+
+    <h1>Eliminar género</h1>
+
+    <div class="mensaje-eliminar">
+
+        <h3>
+            ¿Está seguro de eliminar este género?
+        </h3>
+
+        <hr />
+
+        <p>
+
+            <strong>Nombre:</strong>
+
+            @Model.Nombre
+
+        </p>
+
+    </div>
+
+    <form asp-action="Eliminar"
+          method="post">
+
+        <input type="hidden"
+               name="id"
+               value="@Model.GeneroId" />
+
+        <button type="submit"
+                class="boton-eliminar">
+            Eliminar
+        </button>
+
+        <a asp-action="Index"
+           class="boton-cancelar">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

@@ -23,6 +23,8 @@ namespace CineStreamCR.BLL.Services
                 return "El usuario o correo ya existe.";
             }
 
+            usuario.Rol = "Cliente";
+
             await _usuarioRepository.AgregarUsuario(usuario);
 
             return "Usuario registrado correctamente.";

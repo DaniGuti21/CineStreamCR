@@ -1,0 +1,123 @@
+﻿@model CineStreamCR.Models.PeliculaViewModel
+
+@{
+    ViewData["Title"] = "Editar película";
+}
+
+<div class="contenedor-formulario-pelicula">
+
+    <h1>Editar película</h1>
+
+    <form asp-action="Editar" method="post" class="formulario-pelicula">
+
+        <input asp-for="PeliculaId"
+               type="hidden" />
+
+        <div asp-validation-summary="All"
+             class="mensaje-error">
+        </div>
+
+        <div class="campo-admin">
+            <label>Título</label>
+            <input asp-for="Titulo" />
+        </div>
+
+        <div class="campo-admin">
+            <label>Sinopsis</label>
+            <textarea asp-for="Sinopsis"></textarea>
+        </div>
+
+        <div class="fila-admin">
+
+            <div class="campo-admin">
+                <label>Año</label>
+                <input asp-for="Anio" type="number" />
+            </div>
+
+            <div class="campo-admin">
+                <label>Duración</label>
+                <input asp-for="DuracionMinutos" type="number" />
+            </div>
+
+        </div>
+
+        <div class="fila-admin">
+
+            <div class="campo-admin">
+                <label>Calificación</label>
+                <input asp-for="Calificacion"
+                       type="number"
+                       step="0.1"
+                       min="0"
+                       max="10" />
+            </div>
+
+            <div class="campo-admin">
+
+                <label>Director</label>
+
+                <select asp-for="DirectorId"
+                        asp-items="ViewBag.Directores">
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label>Géneros</label>
+
+            @foreach (var genero in ViewBag.Generos)
+            {
+                <div>
+
+                    <input type="checkbox"
+                           name="GenerosSeleccionados"
+                           value="@genero.GeneroId"
+                    @(Model.GenerosSeleccionados.Contains(genero.GeneroId) ? "checked" : "") />
+
+                    @genero.Nombre
+
+                </div>
+            }
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label>URL del póster</label>
+
+            <input asp-for="PosterUrl" />
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label>URL del video</label>
+
+            <input asp-for="VideoUrl" />
+
+        </div>
+
+        <div class="botones-admin">
+
+            <button type="submit"
+                    class="boton-admin">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="boton-cancelar">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

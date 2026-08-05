@@ -11,8 +11,19 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Repositorios
 builder.Services.AddScoped<UsuarioRepository>();
+builder.Services.AddScoped<PeliculaRepository>();
+builder.Services.AddScoped<DirectorRepository>();
+builder.Services.AddScoped<ActorRepository>();
+builder.Services.AddScoped<GeneroRepository>();
+
+// Servicios
 builder.Services.AddScoped<UsuarioService>();
+builder.Services.AddScoped<PeliculaService>();
+builder.Services.AddScoped<DirectorService>();
+builder.Services.AddScoped<ActorService>();
+builder.Services.AddScoped<GeneroService>();
 
 builder.Services.AddSession();
 

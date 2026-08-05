@@ -1,0 +1,72 @@
+﻿@model CineStreamCR.DAL.Models.Actor
+
+@{
+    ViewData["Title"] = "Agregar actor";
+}
+
+<div class="contenedor-formulario-pelicula">
+
+    <h1>Agregar actor</h1>
+
+    <form asp-action="Crear"
+          method="post"
+          class="formulario-pelicula">
+
+        <div class="campo-admin">
+
+            <label asp-for="Nombre"></label>
+
+            <input asp-for="Nombre" />
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label asp-for="Nacionalidad"></label>
+
+            <input asp-for="Nacionalidad" />
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label asp-for="FechaNacimiento"></label>
+
+            <input asp-for="FechaNacimiento"
+                   type="date" />
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label asp-for="Biografia"></label>
+
+            <textarea asp-for="Biografia"></textarea>
+
+        </div>
+
+        <div class="campo-admin">
+
+            <label asp-for="FotoUrl"></label>
+
+            <input asp-for="FotoUrl" />
+
+        </div>
+
+        <div class="botones-admin">
+
+            <button type="submit"
+                    class="boton-admin">
+                Guardar
+            </button>
+
+            <a asp-action="Index"
+               class="boton-cancelar">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

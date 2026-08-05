@@ -1,0 +1,84 @@
+﻿@model CineStreamCR.DAL.Models.Director
+
+@{
+    ViewData["Title"] = "Agregar director";
+}
+
+<div class="contenedor-formulario-pelicula">
+
+    <h1>Agregar director</h1>
+
+    <form asp-controller="Director"
+          asp-action="Crear"
+          method="post"
+          class="formulario-pelicula">
+
+        <div class="campo-admin">
+            <label asp-for="Nombre">Nombre</label>
+
+            <input asp-for="Nombre" />
+
+            <span asp-validation-for="Nombre"></span>
+        </div>
+
+        <div class="campo-admin">
+            <label asp-for="Nacionalidad">Nacionalidad</label>
+
+            <input asp-for="Nacionalidad" />
+
+            <span asp-validation-for="Nacionalidad"></span>
+        </div>
+
+        <div class="campo-admin">
+            <label asp-for="FechaNacimiento">
+                Fecha de nacimiento
+            </label>
+
+            <input asp-for="FechaNacimiento"
+                   type="date" />
+
+            <span asp-validation-for="FechaNacimiento"></span>
+        </div>
+
+        <div class="campo-admin">
+            <label asp-for="Biografia">Biografía</label>
+
+            <textarea asp-for="Biografia"
+                      rows="5"></textarea>
+
+            <span asp-validation-for="Biografia"></span>
+        </div>
+
+        <div class="campo-admin">
+            <label asp-for="FotoUrl">
+                URL de la foto
+            </label>
+
+            <input asp-for="FotoUrl"
+                   placeholder="/images/directores/director.jpg" />
+
+            <span asp-validation-for="FotoUrl"></span>
+        </div>
+
+        <div class="botones-admin">
+
+            <button type="submit"
+                    class="boton-admin">
+                Guardar
+            </button>
+
+            <a asp-controller="Director"
+               asp-action="Index"
+               class="boton-cancelar">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

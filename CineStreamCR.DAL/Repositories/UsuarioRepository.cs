@@ -17,20 +17,20 @@ namespace CineStreamCR.DAL.Repositories
             string usuarioNombre,
             string correo)
         {
-            return await _context.Usuarios.AnyAsync(u =>
+            return await _context.UsuariosDb.AnyAsync(u =>
                 u.UsuarioNombre == usuarioNombre ||
                 u.Correo == correo);
         }
 
         public async Task AgregarUsuario(Usuario usuario)
         {
-            _context.Usuarios.Add(usuario);
+            _context.UsuariosDb.Add(usuario);
             await _context.SaveChangesAsync();
         }
 
         public async Task<Usuario?> BuscarUsuario(string usuarioCorreo)
         {
-            return await _context.Usuarios.FirstOrDefaultAsync(u =>
+            return await _context.UsuariosDb.FirstOrDefaultAsync(u =>
                 u.UsuarioNombre == usuarioCorreo ||
                 u.Correo == usuarioCorreo);
         }

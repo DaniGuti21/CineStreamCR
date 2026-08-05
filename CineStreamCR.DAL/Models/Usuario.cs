@@ -8,15 +8,24 @@ namespace CineStreamCR.DAL.Models
         public int UsuarioId { get; set; }
 
         [Required]
-        public string Nombre { get; set; }
+        public string Nombre { get; set; } = "";
 
         [Required]
-        public string UsuarioNombre { get; set; }
+        public string UsuarioNombre { get; set; } = "";
 
         [Required]
-        public string Correo { get; set; }
+        public string Correo { get; set; } = "";
 
         [Required]
-        public string Contrasena { get; set; }
+        public string Contrasena { get; set; } = "";
+
+        [Required]
+        public string Rol { get; set; } = "Cliente";
+
+        public ICollection<WatchList> WatchLists { get; set; }
+            = new List<WatchList>();
+
+        public ICollection<Calificacion> Calificaciones { get; set; }
+            = new List<Calificacion>();
     }
 }

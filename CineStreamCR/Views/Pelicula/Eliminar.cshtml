@@ -1,0 +1,54 @@
+﻿@model CineStreamCR.DAL.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Eliminar película";
+}
+
+<div class="contenedor-admin">
+
+    <h1>Eliminar película</h1>
+
+    <div class="mensaje-eliminar">
+
+        <h3>
+            ¿Está seguro que desea eliminar esta película?
+        </h3>
+
+        <hr />
+
+        <p>
+            <strong>Título:</strong>
+            @Model.Titulo
+        </p>
+
+        <p>
+            <strong>Año:</strong>
+            @Model.Anio
+        </p>
+
+        <p>
+            <strong>Duración:</strong>
+            @Model.DuracionMinutos minutos
+        </p>
+
+    </div>
+
+    <form asp-action="Eliminar" method="post">
+
+        <input type="hidden"
+               name="id"
+               value="@Model.PeliculaId" />
+
+        <button type="submit"
+                class="boton-eliminar">
+            Eliminar
+        </button>
+
+        <a asp-action="Index"
+           class="boton-cancelar">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

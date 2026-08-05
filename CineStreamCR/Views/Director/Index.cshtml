@@ -1,0 +1,73 @@
+﻿@model List<CineStreamCR.DAL.Models.Director>
+
+@{
+    ViewData["Title"] = "Administrar directores";
+}
+
+<div class="contenedor-admin">
+
+    <div class="encabezado-admin">
+        <h1>Administrar directores</h1>
+
+        <a asp-controller="Director"
+           asp-action="Crear"
+           class="boton-admin">
+            Agregar director
+        </a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="mensaje-exito">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <p>No hay directores registrados.</p>
+    }
+    else
+    {
+        <table class="tabla-admin">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Nacionalidad</th>
+                    <th>Fecha de nacimiento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var director in Model)
+                {
+                    <tr>
+                        <td>@director.Nombre</td>
+
+                        <td>@director.Nacionalidad</td>
+
+                        <td>
+                            @director.FechaNacimiento.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td class="acciones-admin">
+                            <a asp-controller="Director"
+                               asp-action="Editar"
+                               asp-route-id="@director.DirectorId">
+                                Editar
+                            </a>
+
+                            <a asp-controller="Director"
+                               asp-action="Eliminar"
+                               asp-route-id="@director.DirectorId">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>

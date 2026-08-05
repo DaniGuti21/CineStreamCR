@@ -1,4 +1,6 @@
-﻿@{
+﻿@model List<CineStreamCR.DAL.Models.Pelicula>
+
+@{
     ViewData["Title"] = "Catálogo";
 }
 
@@ -13,81 +15,40 @@
 
         <select>
             <option>Todos los géneros</option>
-            <option>Acción</option>
-            <option>Drama</option>
-            <option>Comedia</option>
         </select>
 
         <select>
             <option>Todos los años</option>
-            <option>2026</option>
-            <option>2025</option>
-            <option>2024</option>
         </select>
 
     </div>
 
     <div class="lista-peliculas">
 
-        <div class="pelicula">
+        @foreach (var pelicula in Model)
+        {
+            <div class="pelicula">
 
-            <div class="poster-pelicula">
-                Interstellar
+                <div class="poster-pelicula">
+                    @pelicula.Titulo
+                </div>
+
+                <h3>@pelicula.Titulo</h3>
+
+                <p>Año: @pelicula.Anio</p>
+
+                <p>Duración: @pelicula.DuracionMinutos minutos</p>
+
+                <p>Calificación: @pelicula.Calificacion</p>
+
+                <a asp-controller="Catalogo"
+                   asp-action="Detalle"
+                   asp-route-id="@pelicula.PeliculaId">
+                    <button>Ver detalle</button>
+                </a>
+
             </div>
-
-            <h3>Interstellar</h3>
-            <p>Año: 2014</p>
-            <p>Duración: 169 minutos</p>
-            <p>Calificación: 9.7</p>
-
-            <button>Ver detalle</button>
-
-        </div>
-
-        <div class="pelicula">
-
-            <div class="poster-pelicula">
-                The Batman
-            </div>
-
-            <h3>The Batman</h3>
-            <p>Año: 2022</p>
-            <p>Duración: 176 minutos</p>
-            <p>Calificación: 8.9</p>
-
-            <button>Ver detalle</button>
-
-        </div>
-
-        <div class="pelicula">
-
-            <div class="poster-pelicula">
-                Inception
-            </div>
-
-            <h3>Inception</h3>
-            <p>Año: 2010</p>
-            <p>Duración: 148 minutos</p>
-            <p>Calificación: 9.4</p>
-
-            <button>Ver detalle</button>
-
-        </div>
-
-        <div class="pelicula">
-
-            <div class="poster-pelicula">
-                Avengers
-            </div>
-
-            <h3>Avengers Endgame</h3>
-            <p>Año: 2019</p>
-            <p>Duración: 181 minutos</p>
-            <p>Calificación: 9.2</p>
-
-            <button>Ver detalle</button>
-
-        </div>
+        }
 
     </div>
 

@@ -1,0 +1,48 @@
+﻿@model CineStreamCR.DAL.Models.Genero
+
+@{
+    ViewData["Title"] = "Editar género";
+}
+
+<div class="contenedor-formulario-pelicula">
+
+    <h1>Editar género</h1>
+
+    <form asp-action="Editar"
+          method="post"
+          class="formulario-pelicula">
+
+        <input asp-for="GeneroId"
+               type="hidden" />
+
+        <div class="campo-admin">
+
+            <label asp-for="Nombre"></label>
+
+            <input asp-for="Nombre" />
+
+            <span asp-validation-for="Nombre"></span>
+
+        </div>
+
+        <div class="botones-admin">
+
+            <button type="submit"
+                    class="boton-admin">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="boton-cancelar">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

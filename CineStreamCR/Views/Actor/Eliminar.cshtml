@@ -1,0 +1,64 @@
+﻿@model CineStreamCR.DAL.Models.Actor
+
+@{
+    ViewData["Title"] = "Eliminar actor";
+}
+
+<div class="contenedor-admin">
+
+    <h1>Eliminar actor</h1>
+
+    <div class="mensaje-eliminar">
+
+        <h3>
+            ¿Está seguro de eliminar este actor?
+        </h3>
+
+        <hr />
+
+        <p>
+
+            <strong>Nombre:</strong>
+
+            @Model.Nombre
+
+        </p>
+
+        <p>
+
+            <strong>Nacionalidad:</strong>
+
+            @Model.Nacionalidad
+
+        </p>
+
+        <p>
+
+            <strong>Fecha de nacimiento:</strong>
+
+            @Model.FechaNacimiento.ToString("dd/MM/yyyy")
+
+        </p>
+
+    </div>
+
+    <form asp-action="Eliminar"
+          method="post">
+
+        <input type="hidden"
+               name="id"
+               value="@Model.ActorId" />
+
+        <button type="submit"
+                class="boton-eliminar">
+            Eliminar
+        </button>
+
+        <a asp-action="Index"
+           class="boton-cancelar">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

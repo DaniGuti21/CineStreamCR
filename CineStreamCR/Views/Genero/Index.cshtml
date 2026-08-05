@@ -1,0 +1,78 @@
+﻿@model List<CineStreamCR.DAL.Models.Genero>
+
+@{
+    ViewData["Title"] = "Administrar géneros";
+}
+
+<div class="contenedor-admin">
+
+    <div class="encabezado-admin">
+
+        <h1>Administrar géneros</h1>
+
+        <a asp-controller="Genero"
+           asp-action="Crear"
+           class="boton-admin">
+            Agregar género
+        </a>
+
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="mensaje-exito">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <p>No hay géneros registrados.</p>
+    }
+    else
+    {
+        <table class="tabla-admin">
+
+            <thead>
+
+                <tr>
+
+                    <th>Nombre</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var genero in Model)
+                {
+                    <tr>
+
+                        <td>@genero.Nombre</td>
+
+                        <td class="acciones-admin">
+
+                            <a asp-action="Editar"
+                               asp-route-id="@genero.GeneroId">
+                                Editar
+                            </a>
+
+                            <a asp-action="Eliminar"
+                               asp-route-id="@genero.GeneroId">
+                                Eliminar
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    }
+
+</div>

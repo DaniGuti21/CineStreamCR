@@ -4,7 +4,6 @@ using CineStreamCR.DAL.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
@@ -16,6 +15,7 @@ namespace CineStreamCR.DAL.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
+
             modelBuilder
                 .HasAnnotation("ProductVersion", "10.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
@@ -23,202 +23,213 @@ namespace CineStreamCR.DAL.Migrations
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.Actor", b =>
-                {
-                    b.Property<int>("ActorId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("ActorId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ActorId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(
+                    b.Property<int>("ActorId"));
 
-                    b.Property<string>("Biografia")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Biografia")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("FechaNacimiento")
-                        .HasColumnType("datetime2");
+                b.Property<DateTime>("FechaNacimiento")
+                    .HasColumnType("datetime2");
 
-                    b.Property<string>("FotoUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("FotoUrl")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Nacionalidad")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nacionalidad")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ActorId");
+                b.HasKey("ActorId");
 
-                    b.ToTable("Actores");
-                });
+                b.ToTable("Actores");
+            });
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.ActorPelicula", b =>
-                {
-                    b.Property<int>("ActorId")
-                        .HasColumnType("int");
+            {
+                b.Property<int>("ActorId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("PeliculaId")
-                        .HasColumnType("int");
+                b.Property<int>("PeliculaId")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Personaje")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Personaje")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ActorId", "PeliculaId");
+                b.HasKey("ActorId", "PeliculaId");
 
-                    b.HasIndex("PeliculaId");
+                b.HasIndex("PeliculaId");
 
-                    b.ToTable("ActorPeliculas");
-                });
+                b.ToTable("ActorPeliculas");
+            });
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.Director", b =>
-                {
-                    b.Property<int>("DirectorId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("DirectorId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DirectorId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(
+                    b.Property<int>("DirectorId"));
 
-                    b.Property<string>("Biografia")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Biografia")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("FechaNacimiento")
-                        .HasColumnType("datetime2");
+                b.Property<DateTime>("FechaNacimiento")
+                    .HasColumnType("datetime2");
 
-                    b.Property<string>("FotoUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("FotoUrl")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Nacionalidad")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nacionalidad")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("DirectorId");
+                b.HasKey("DirectorId");
 
-                    b.ToTable("Directores");
-                });
+                b.ToTable("Directores");
+            });
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.Genero", b =>
-                {
-                    b.Property<int>("GeneroId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("GeneroId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GeneroId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(
+                    b.Property<int>("GeneroId"));
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("GeneroId");
+                b.HasKey("GeneroId");
 
-                    b.ToTable("Generos");
-                });
+                b.ToTable("Generos");
+            });
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.Pelicula", b =>
-                {
-                    b.Property<int>("PeliculaId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("PeliculaId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PeliculaId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(
+                    b.Property<int>("PeliculaId"));
 
-                    b.Property<int>("Anio")
-                        .HasColumnType("int");
+                b.Property<int>("Anio")
+                    .HasColumnType("int");
 
-                    b.Property<decimal>("Calificacion")
-                        .HasPrecision(3, 1)
-                        .HasColumnType("decimal(3,1)");
+                b.Property<decimal>("Calificacion")
+                    .HasPrecision(3, 1)
+                    .HasColumnType("decimal(3,1)");
 
-                    b.Property<int>("DirectorId")
-                        .HasColumnType("int");
+                b.Property<int>("DirectorId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("DuracionMinutos")
-                        .HasColumnType("int");
+                b.Property<int>("DuracionMinutos")
+                    .HasColumnType("int");
 
-                    b.Property<string>("PosterUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("PosterUrl")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Sinopsis")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Sinopsis")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Titulo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Titulo")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("VideoUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("VideoUrl")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("PeliculaId");
+                b.HasKey("PeliculaId");
 
-                    b.HasIndex("DirectorId");
+                b.HasIndex("DirectorId");
 
-                    b.ToTable("Peliculas");
-                });
+                b.ToTable("Peliculas");
+            });
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.PeliculaGenero", b =>
-                {
-                    b.Property<int>("PeliculaId")
-                        .HasColumnType("int");
+            {
+                b.Property<int>("PeliculaId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("GeneroId")
-                        .HasColumnType("int");
+                b.Property<int>("GeneroId")
+                    .HasColumnType("int");
 
-                    b.HasKey("PeliculaId", "GeneroId");
+                b.HasKey("PeliculaId", "GeneroId");
 
-                    b.HasIndex("GeneroId");
+                b.HasIndex("GeneroId");
 
-                    b.ToTable("PeliculaGeneros");
-                });
+                b.ToTable("PeliculaGeneros");
+            });
 
             modelBuilder.Entity("CineStreamCR.DAL.Models.Usuario", b =>
+            {
+                b.Property<int>("UsuarioId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(
+                    b.Property<int>("UsuarioId"));
+
+                b.Property<string>("Contrasena")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Correo")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("UsuarioNombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("UsuarioId");
+
+                b.ToTable("Usuarios");
+            });
+
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.ActorPelicula",
+                b =>
                 {
-                    b.Property<int>("UsuarioId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UsuarioId"));
-
-                    b.Property<string>("Contrasena")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Correo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("UsuarioNombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("UsuarioId");
-
-                    b.ToTable("Usuarios");
-                });
-
-            modelBuilder.Entity("CineStreamCR.DAL.Models.ActorPelicula", b =>
-                {
-                    b.HasOne("CineStreamCR.DAL.Models.Actor", "Actor")
+                    b.HasOne(
+                            "CineStreamCR.DAL.Models.Actor",
+                            "Actor")
                         .WithMany("ActorPeliculas")
                         .HasForeignKey("ActorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("CineStreamCR.DAL.Models.Pelicula", "Pelicula")
+                    b.HasOne(
+                            "CineStreamCR.DAL.Models.Pelicula",
+                            "Pelicula")
                         .WithMany("ActorPeliculas")
                         .HasForeignKey("PeliculaId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -229,9 +240,13 @@ namespace CineStreamCR.DAL.Migrations
                     b.Navigation("Pelicula");
                 });
 
-            modelBuilder.Entity("CineStreamCR.DAL.Models.Pelicula", b =>
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.Pelicula",
+                b =>
                 {
-                    b.HasOne("CineStreamCR.DAL.Models.Director", "Director")
+                    b.HasOne(
+                            "CineStreamCR.DAL.Models.Director",
+                            "Director")
                         .WithMany("Peliculas")
                         .HasForeignKey("DirectorId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -240,15 +255,21 @@ namespace CineStreamCR.DAL.Migrations
                     b.Navigation("Director");
                 });
 
-            modelBuilder.Entity("CineStreamCR.DAL.Models.PeliculaGenero", b =>
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.PeliculaGenero",
+                b =>
                 {
-                    b.HasOne("CineStreamCR.DAL.Models.Genero", "Genero")
+                    b.HasOne(
+                            "CineStreamCR.DAL.Models.Genero",
+                            "Genero")
                         .WithMany("PeliculaGeneros")
                         .HasForeignKey("GeneroId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("CineStreamCR.DAL.Models.Pelicula", "Pelicula")
+                    b.HasOne(
+                            "CineStreamCR.DAL.Models.Pelicula",
+                            "Pelicula")
                         .WithMany("PeliculaGeneros")
                         .HasForeignKey("PeliculaId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -259,27 +280,36 @@ namespace CineStreamCR.DAL.Migrations
                     b.Navigation("Pelicula");
                 });
 
-            modelBuilder.Entity("CineStreamCR.DAL.Models.Actor", b =>
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.Actor",
+                b =>
                 {
                     b.Navigation("ActorPeliculas");
                 });
 
-            modelBuilder.Entity("CineStreamCR.DAL.Models.Director", b =>
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.Director",
+                b =>
                 {
                     b.Navigation("Peliculas");
                 });
 
-            modelBuilder.Entity("CineStreamCR.DAL.Models.Genero", b =>
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.Genero",
+                b =>
                 {
                     b.Navigation("PeliculaGeneros");
                 });
 
-            modelBuilder.Entity("CineStreamCR.DAL.Models.Pelicula", b =>
+            modelBuilder.Entity(
+                "CineStreamCR.DAL.Models.Pelicula",
+                b =>
                 {
                     b.Navigation("ActorPeliculas");
 
                     b.Navigation("PeliculaGeneros");
                 });
+
 #pragma warning restore 612, 618
         }
     }

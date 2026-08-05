@@ -38,8 +38,17 @@ namespace CineStreamCR.Controllers
                 return View(modelo);
             }
 
-            HttpContext.Session.SetInt32("UsuarioId", usuario.UsuarioId);
-            HttpContext.Session.SetString("UsuarioNombre", usuario.Nombre);
+            HttpContext.Session.SetInt32(
+                "UsuarioId",
+                usuario.UsuarioId);
+
+            HttpContext.Session.SetString(
+                "UsuarioNombre",
+                usuario.Nombre);
+
+            HttpContext.Session.SetString(
+                "UsuarioRol",
+                usuario.Rol);
 
             return RedirectToAction("Index", "Catalogo");
         }
@@ -63,7 +72,8 @@ namespace CineStreamCR.Controllers
                 Nombre = modelo.Nombre,
                 UsuarioNombre = modelo.UsuarioNombre,
                 Correo = modelo.Correo,
-                Contrasena = modelo.Contrasena
+                Contrasena = modelo.Contrasena,
+                Rol = "Cliente"
             };
 
             string resultado =
