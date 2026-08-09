@@ -1,0 +1,21 @@
+﻿@model CineStreamCR.DAL.Models.WatchList
+@{
+    ViewData["Title"] = "Crear WatchList";
+}
+
+<h2>Crear WatchList</h2>
+
+<form asp-action="Crear" method="post">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Crear</button>
+    <a asp-action="Index" class="btn btn-link">Cancelar</a>
+</form>

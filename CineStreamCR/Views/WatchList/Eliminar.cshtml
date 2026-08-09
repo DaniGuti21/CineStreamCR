@@ -1,0 +1,20 @@
+﻿@model CineStreamCR.DAL.Models.WatchList
+@{
+    ViewData["Title"] = "Eliminar WatchList";
+}
+
+<h2>¿Eliminar esta WatchList?</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Nombre</dt>
+    <dd class="col-sm-10">@Model.Nombre</dd>
+
+    <dt class="col-sm-2">Películas</dt>
+    <dd class="col-sm-10">@Model.WatchListPeliculas.Count</dd>
+</dl>
+
+<form asp-action="Eliminar" method="post">
+    <input type="hidden" asp-for="WatchListId" />
+    <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+    <a asp-action="Index" class="btn btn-link">Cancelar</a>
+</form>

@@ -1,0 +1,31 @@
+﻿@model List<CineStreamCR.DAL.Models.WatchList>
+@{
+    ViewData["Title"] = "Mis WatchLists";
+}
+
+<h2>Mis WatchLists</h2>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">Crear WatchList</a>
+
+<div class="row">
+    @foreach (var lista in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h5 class="card-title">@lista.Nombre</h5>
+                    <p class="card-text">@lista.Descripcion</p>
+                    <p class="text-muted">@lista.WatchListPeliculas.Count película(s)</p>
+                    <a asp-action="Detalle" asp-route-id="@lista.WatchListId" class="btn btn-sm btn-secondary">Ver contenido</a>
+                    <a asp-action="Editar" asp-route-id="@lista.WatchListId" class="btn btn-sm btn-outline-light">Editar</a>
+                    <a asp-action="Eliminar" asp-route-id="@lista.WatchListId" class="btn btn-sm btn-danger">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p>Todavía no tienes ninguna WatchList. ¡Crea la primera!</p>
+}
