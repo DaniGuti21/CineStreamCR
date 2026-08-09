@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CineStreamCR.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e34743f46fe740f2eaef9cc153c021447cbe438")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b8a0752685160d2315850146221ecb06813c4a42")]
 [assembly: System.Reflection.AssemblyProductAttribute("CineStreamCR.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CineStreamCR.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

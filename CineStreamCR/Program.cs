@@ -18,6 +18,7 @@ builder.Services.AddScoped<DirectorRepository>();
 builder.Services.AddScoped<ActorRepository>();
 builder.Services.AddScoped<GeneroRepository>();
 builder.Services.AddScoped<IWatchListRepository, WatchListRepository>();
+builder.Services.AddScoped<ICalificacionRepository, CalificacionRepository>();
 
 // Servicios
 builder.Services.AddScoped<UsuarioService>();
@@ -26,6 +27,7 @@ builder.Services.AddScoped<DirectorService>();
 builder.Services.AddScoped<ActorService>();
 builder.Services.AddScoped<GeneroService>();
 builder.Services.AddScoped<IWatchListService, WatchListService>();
+builder.Services.AddScoped<ICalificacionService, CalificacionService>();
 
 builder.Services.AddSession();
 
