@@ -3687,23 +3687,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\danie\\.nuget\\packages\\": {},
+    "C:\\Users\\david\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.BLL\\CineStreamCR.BLL.csproj",
+      "projectUniqueName": "C:\\GitHub\\CineStreamCR\\CineStreamCR.BLL\\CineStreamCR.BLL.csproj",
       "projectName": "CineStreamCR.BLL",
-      "projectPath": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.BLL\\CineStreamCR.BLL.csproj",
-      "packagesPath": "C:\\Users\\danie\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.BLL\\obj\\",
+      "projectPath": "C:\\GitHub\\CineStreamCR\\CineStreamCR.BLL\\CineStreamCR.BLL.csproj",
+      "packagesPath": "C:\\Users\\david\\.nuget\\packages\\",
+      "outputPath": "C:\\GitHub\\CineStreamCR\\CineStreamCR.BLL\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\danie\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\david\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3712,7 +3712,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -3720,8 +3719,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj": {
-              "projectPath": "C:\\Users\\danie\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj"
+            "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj": {
+              "projectPath": "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj"
             }
           }
         }
