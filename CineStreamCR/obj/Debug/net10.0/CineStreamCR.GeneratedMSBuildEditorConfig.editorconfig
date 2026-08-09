@@ -47,6 +47,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWN0b3JcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/GitHub/CineStreamCR/CineStreamCR/Views/Calificacion/_FormularioCalificacion.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FsaWZpY2FjaW9uXF9Gb3JtdWxhcmlvQ2FsaWZpY2FjaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/GitHub/CineStreamCR/CineStreamCR/Views/Catalogo/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0YWxvZ29cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -105,6 +109,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/GitHub/CineStreamCR/CineStreamCR/Views/Pelicula/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVsaWN1bGFcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/GitHub/CineStreamCR/CineStreamCR/Views/Reproductor/Ver.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwcm9kdWN0b3JcVmVyLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/GitHub/CineStreamCR/CineStreamCR/Views/Shared/_ValidationScriptsPartial.cshtml]

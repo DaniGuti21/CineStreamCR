@@ -8,20 +8,45 @@
 
     <h1>Catálogo de películas</h1>
 
-    <div class="filtros-catalogo">
+    <form method="get" asp-action="Index" class="filtros-catalogo">
 
         <input type="text"
+               name="texto"
+               value="@ViewBag.TextoActual"
                placeholder="Buscar película..." />
 
-        <select>
-            <option>Todos los géneros</option>
+        <select name="generoId">
+            <option value="">Todos los géneros</option>
+            @foreach (var genero in (List<CineStreamCR.DAL.Models.Genero>)ViewBag.Generos)
+            {
+                <option value="@genero.GeneroId" selected="@(ViewBag.GeneroActual == genero.GeneroId)">
+                    @genero.Nombre
+                </option>
+            }
         </select>
 
-        <select>
-            <option>Todos los años</option>
+        <select name="anio">
+            <option value="">Todos los años</option>
+            @foreach (var anio in (List<int>)ViewBag.Anios)
+            {
+                <option value="@anio" selected="@(ViewBag.AnioActual == anio)">
+                    @anio
+                </option>
+            }
         </select>
 
-    </div>
+        <select name="orden">
+            <option value="titulo_asc" selected="@(ViewBag.OrdenActual == "titulo_asc" || ViewBag.OrdenActual == null)">Título (A-Z)</option>
+            <option value="titulo_desc" selected="@(ViewBag.OrdenActual == "titulo_desc")">Título (Z-A)</option>
+            <option value="anio_asc" selected="@(ViewBag.OrdenActual == "anio_asc")">Año (menor a mayor)</option>
+            <option value="anio_desc" selected="@(ViewBag.OrdenActual == "anio_desc")">Año (mayor a menor)</option>
+            <option value="calificacion_asc" selected="@(ViewBag.OrdenActual == "calificacion_asc")">Calificación (menor a mayor)</option>
+            <option value="calificacion_desc" selected="@(ViewBag.OrdenActual == "calificacion_desc")">Calificación (mayor a menor)</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-controller="Catalogo" asp-action="Index" class="btn btn-outline-secondary">Restablecer</a>
+    </form>
 
     <div class="lista-peliculas">
 
@@ -48,6 +73,11 @@
                 </a>
 
             </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <p>No se encontraron películas con esos filtros.</p>
         }
 
     </div>

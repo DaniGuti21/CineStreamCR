@@ -1,0 +1,51 @@
+﻿@model List<CineStreamCR.DAL.Models.Calificacion>
+@{
+    // Este partial recibe la lista de calificaciones de la película.
+    // Se espera que la vista que lo incluya pase ViewData["PeliculaId"] con el Id de la película.
+    var peliculaId = (int)ViewData["PeliculaId"]!;
+    var promedio = Model.Any() ? Model.Average(c => c.Puntuacion) : 0;
+}
+
+<div class="mt-4">
+    <h4>Calificaciones y Reseñas</h4>
+    <p>Promedio: <strong>@promedio.ToString("0.0")</strong> / 10 (@Model.Count reseña(s))</p>
+
+    @if (Context.Session.GetInt32("UsuarioId") != null)
+    {
+        @if (TempData["ErrorCalificacion"] != null)
+        {
+            <div class="alert alert-danger">@TempData["ErrorCalificacion"]</div>
+        }
+
+        <form asp-controller="Calificacion" asp-action="Guardar" method="post" class="mb-4">
+            <input type="hidden" name="peliculaId" value="@peliculaId" />
+
+            <div class="mb-2">
+                <label class="form-label">Tu puntuación (1-10)</label>
+                <input type="number" name="puntuacion" min="1" max="10" class="form-control" style="max-width: 100px;" required />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Reseña (opcional)</label>
+                <textarea name="resena" class="form-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar calificación</button>
+        </form>
+    }
+    else
+    {
+        <p><a asp-controller="Login" asp-action="Index">Inicia sesión</a> para calificar esta película.</p>
+    }
+
+    @foreach (var c in Model)
+    {
+        <div class="border-top pt-2 mt-2">
+            <strong>@c.Usuario?.Nombre</strong> — @c.Puntuacion/10
+            @if (!string.IsNullOrWhiteSpace(c.Resena))
+            {
+                <p>@c.Resena</p>
+            }
+        </div>
+    }
+</div>

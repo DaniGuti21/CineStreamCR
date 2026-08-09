@@ -1,0 +1,121 @@
+﻿@model CineStreamCR.Models.ReproductorViewModel
+@{
+    ViewData["Title"] = Model.Pelicula.Titulo;
+    Layout = "_Layout";
+}
+
+<div class="contenedor-reproductor" style="max-width: 960px; margin: 0 auto;">
+
+    <h2>@Model.Pelicula.Titulo</h2>
+
+    <video id="videoPrincipal" width="100%" style="background: black;">
+        <source src="@Model.Pelicula.VideoUrl" type="video/mp4" />
+        Tu navegador no soporta la reproducción de video.
+    </video>
+
+    <div class="controles-reproductor mt-2">
+
+        <button id="btnAnterior" class="btn btn-outline-light"
+                disabled="@(Model.PeliculaAnteriorId == null)"
+                onclick="irAPelicula(@Model.PeliculaAnteriorId)">
+            ⏮ Anterior
+        </button>
+
+        <button id="btnRetroceder" class="btn btn-outline-light" onclick="retroceder()">⏪ 10s</button>
+
+        <button id="btnPlayPause" class="btn btn-primary" onclick="togglePlayPause()">▶ Play</button>
+
+        <button id="btnAvanzar" class="btn btn-outline-light" onclick="avanzar()">10s ⏩</button>
+
+        <button id="btnSiguiente" class="btn btn-outline-light"
+                disabled="@(Model.PeliculaSiguienteId == null)"
+                onclick="irAPelicula(@Model.PeliculaSiguienteId)">
+            Siguiente ⏭
+        </button>
+
+    </div>
+
+    <div class="barra-progreso mt-2">
+        <input type="range" id="barraProgreso" value="0" min="0" max="100" step="0.1" style="width: 100%;" oninput="buscarPosicion(this.value)" />
+        <div class="d-flex justify-content-between">
+            <span id="tiempoActual">00:00</span>
+            <span id="tiempoTotal">00:00</span>
+        </div>
+    </div>
+
+    <div class="control-volumen mt-2">
+        <label for="barraVolumen">🔊 Volumen</label>
+        <input type="range" id="barraVolumen" min="0" max="1" step="0.05" value="1" oninput="cambiarVolumen(this.value)" />
+    </div>
+
+    <a asp-controller="Catalogo" asp-action="Detalle" asp-route-id="@Model.Pelicula.PeliculaId" class="btn btn-link mt-3">Volver al detalle</a>
+
+</div>
+
+@section Scripts {
+    <script>
+        const video = document.getElementById('videoPrincipal');
+        const btnPlayPause = document.getElementById('btnPlayPause');
+        const barraProgreso = document.getElementById('barraProgreso');
+        const tiempoActual = document.getElementById('tiempoActual');
+        const tiempoTotal = document.getElementById('tiempoTotal');
+
+        function formatearTiempo(segundos) {
+            const min = Math.floor(segundos / 60).toString().padStart(2, '0');
+            const seg = Math.floor(segundos % 60).toString().padStart(2, '0');
+            return `${min}:${seg}`;
+        }
+
+        function togglePlayPause() {
+            if (video.paused) {
+                video.play();
+                btnPlayPause.textContent = '⏸ Pausar';
+            } else {
+                video.pause();
+                btnPlayPause.textContent = '▶ Play';
+            }
+        }
+
+        function avanzar() {
+            video.currentTime = Math.min(video.currentTime + 10, video.duration);
+        }
+
+        function retroceder() {
+            video.currentTime = Math.max(video.currentTime - 10, 0);
+        }
+
+        function buscarPosicion(valorPorcentaje) {
+            if (!isNaN(video.duration)) {
+                video.currentTime = (valorPorcentaje / 100) * video.duration;
+            }
+        }
+
+        function cambiarVolumen(valor) {
+            video.volume = valor;
+        }
+
+        function irAPelicula(peliculaId) {
+            if (peliculaId) {
+                window.location.href = '/Reproductor/Ver/' + peliculaId;
+            }
+        }
+
+        // Sincroniza la barra de progreso y el tiempo mientras el video avanza
+        video.addEventListener('timeupdate', () => {
+            if (!isNaN(video.duration)) {
+                barraProgreso.value = (video.currentTime / video.duration) * 100;
+                tiempoActual.textContent = formatearTiempo(video.currentTime);
+            }
+        });
+
+        // Muestra la duración total una vez que el navegador la conoce
+        video.addEventListener('loadedmetadata', () => {
+            tiempoTotal.textContent = formatearTiempo(video.duration);
+        });
+
+        // Si el video termina, vuelve el botón a estado "Play"
+        video.addEventListener('ended', () => {
+            btnPlayPause.textContent = '▶ Play';
+        });
+    </script>
+}
