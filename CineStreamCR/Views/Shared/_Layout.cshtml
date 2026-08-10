@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/mini-reproductor.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/toasts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/spinner.css" asp-append-version="true" />
 </head>
 
 <body class="pagina-catalogo">
@@ -96,6 +97,8 @@
 
     <partial name="_Toasts" />
 
+    <partial name="_Spinner" />
+
     @if (Context.Session.GetInt32("UsuarioId") != null)
     {
         <div id="hostMiniReproductor" data-url="@Url.Action("Mini", "Reproductor")"></div>
@@ -105,6 +108,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/toasts.js" asp-append-version="true"></script>
+    <script src="~/js/spinner.js" asp-append-version="true"></script>
     <script src="~/js/mini-reproductor.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -96,6 +96,10 @@
 
         function irAPelicula(peliculaId) {
             if (peliculaId) {
+                if (window.spinner) {
+                    window.spinner.mostrar('Cargando película...');
+                }
+
                 window.location.href = '/Reproductor/Ver/' + peliculaId;
             }
         }

@@ -172,9 +172,10 @@
                     + parametros.toString();
 
 
-                resultados.classList.add(
-                    "cargando-resultados"
-                );
+                if (window.spinner)
+                {
+                    window.spinner.enZona(resultados, true);
+                }
 
 
                 try
@@ -219,9 +220,10 @@
                 }
                 finally
                 {
-                    resultados.classList.remove(
-                        "cargando-resultados"
-                    );
+                    if (window.spinner)
+                    {
+                        window.spinner.enZona(resultados, false);
+                    }
                 }
             }
 
