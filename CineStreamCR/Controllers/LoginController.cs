@@ -1,5 +1,6 @@
 ﻿using CineStreamCR.BLL.Services;
 using CineStreamCR.DAL.Models;
+using CineStreamCR.Extensions;
 using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -85,7 +86,7 @@ namespace CineStreamCR.Controllers
                 return View(modelo);
             }
 
-            TempData["Mensaje"] = resultado;
+            TempData.ToastExito(resultado);
 
             return RedirectToAction("Index");
         }

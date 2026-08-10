@@ -1,4 +1,5 @@
 ﻿using CineStreamCR.BLL.Services;
+using CineStreamCR.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
@@ -28,11 +29,13 @@ namespace CineStreamCR.Controllers
 
             if (puntuacion < 1 || puntuacion > 10)
             {
-                TempData["ErrorCalificacion"] = "La puntuación debe estar entre 1 y 10.";
+                TempData.ToastAdvertencia("La puntuación debe estar entre 1 y 10.");
                 return RedirectToAction("Detalle", "Catalogo", new { id = peliculaId });
             }
 
             await _calificacionService.GuardarCalificacion(usuarioId.Value, peliculaId, puntuacion, resena ?? string.Empty);
+
+            TempData.ToastExito("Tu calificación se guardó correctamente.");
 
             return RedirectToAction("Detalle", "Catalogo", new { id = peliculaId });
         }

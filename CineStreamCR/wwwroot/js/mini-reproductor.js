@@ -147,6 +147,10 @@
         catch (error) {
             console.error(error);
             cerrar();
+
+            if (window.toast) {
+                window.toast.error("No se pudo abrir el mini reproductor.");
+            }
         }
         finally {
             host.classList.remove("mini-reproductor-cargando");

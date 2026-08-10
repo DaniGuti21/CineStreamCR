@@ -12,11 +12,6 @@
 
     @if (Context.Session.GetInt32("UsuarioId") != null)
     {
-        @if (TempData["ErrorCalificacion"] != null)
-        {
-            <div class="alert alert-danger">@TempData["ErrorCalificacion"]</div>
-        }
-
         <form asp-controller="Calificacion" asp-action="Guardar" method="post" class="mb-4">
             <input type="hidden" name="peliculaId" value="@peliculaId" />
 

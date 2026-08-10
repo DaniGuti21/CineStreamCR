@@ -1,0 +1,27 @@
+@using System.Text.Json
+@{
+    List<Toast> toasts = TempData.ObtenerToasts();
+
+    if (TempData["Mensaje"] is string mensajeLegado && !string.IsNullOrWhiteSpace(mensajeLegado))
+    {
+        toasts.Add(new Toast { Mensaje = mensajeLegado, Tipo = TipoToast.Exito });
+    }
+
+    if (TempData["ErrorCalificacion"] is string errorLegado && !string.IsNullOrWhiteSpace(errorLegado))
+    {
+        toasts.Add(new Toast { Mensaje = errorLegado, Tipo = TipoToast.Error });
+    }
+
+    string datosToasts = JsonSerializer.Serialize(
+        toasts.Select(t => new
+        {
+            mensaje = t.Mensaje,
+            tipo = t.Tipo.ToString().ToLowerInvariant()
+        }));
+}
+
+<div id="contenedorToasts"
+     class="contenedor-toasts"
+     data-toasts="@datosToasts"
+     aria-live="polite"
+     aria-atomic="true"></div>

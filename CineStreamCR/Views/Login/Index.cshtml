@@ -16,6 +16,10 @@
     <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/toasts.css"
+          asp-append-version="true" />
 </head>
 
 <body class="pagina-login">
@@ -35,13 +39,6 @@
             <p class="texto-login">
                 Ingresa con tu usuario o correo.
             </p>
-
-            @if (TempData["Mensaje"] != null)
-            {
-                <div class="mensaje-exito">
-                    @TempData["Mensaje"]
-                </div>
-            }
 
             @if (ViewBag.Error != null)
             {
@@ -97,7 +94,11 @@
 
     </main>
 
+    <partial name="_Toasts" />
+
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/toasts.js" asp-append-version="true"></script>
 
 </body>
 </html>

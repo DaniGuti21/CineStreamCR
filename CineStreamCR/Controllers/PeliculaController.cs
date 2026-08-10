@@ -1,5 +1,6 @@
 ﻿using CineStreamCR.BLL.Services;
 using CineStreamCR.DAL.Models;
+using CineStreamCR.Extensions;
 using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -84,7 +85,7 @@ namespace CineStreamCR.Controllers
                 pelicula,
                 modelo.GenerosSeleccionados);
 
-            TempData["Mensaje"] = "Película agregada correctamente.";
+            TempData.ToastExito("Película agregada correctamente.");
 
             return RedirectToAction(nameof(Index));
         }
@@ -151,7 +152,7 @@ namespace CineStreamCR.Controllers
                 pelicula,
                 modelo.GenerosSeleccionados);
 
-            TempData["Mensaje"] = "Película actualizada correctamente.";
+            TempData.ToastExito("Película actualizada correctamente.");
 
             return RedirectToAction(nameof(Index));
         }
@@ -179,7 +180,7 @@ namespace CineStreamCR.Controllers
 
             await _peliculaService.Eliminar(id);
 
-            TempData["Mensaje"] = "Película eliminada correctamente.";
+            TempData.ToastExito("Película eliminada correctamente.");
 
             return RedirectToAction(nameof(Index));
         }

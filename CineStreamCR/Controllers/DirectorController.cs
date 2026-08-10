@@ -1,5 +1,6 @@
 ﻿using CineStreamCR.BLL.Services;
 using CineStreamCR.DAL.Models;
+using CineStreamCR.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
@@ -36,7 +37,7 @@ namespace CineStreamCR.Controllers
 
             await _directorService.Agregar(director);
 
-            TempData["Mensaje"] = "Director agregado correctamente.";
+            TempData.ToastExito("Director agregado correctamente.");
 
             return RedirectToAction(nameof(Index));
         }
@@ -64,7 +65,7 @@ namespace CineStreamCR.Controllers
 
             await _directorService.Editar(director);
 
-            TempData["Mensaje"] = "Director actualizado correctamente.";
+            TempData.ToastExito("Director actualizado correctamente.");
 
             return RedirectToAction(nameof(Index));
         }
@@ -89,11 +90,11 @@ namespace CineStreamCR.Controllers
 
             if (!eliminado)
             {
-                TempData["Mensaje"] = "No se puede eliminar el director porque tiene películas asociadas.";
+                TempData.ToastError("No se puede eliminar el director porque tiene películas asociadas.");
             }
             else
             {
-                TempData["Mensaje"] = "Director eliminado correctamente.";
+                TempData.ToastExito("Director eliminado correctamente.");
             }
 
             return RedirectToAction(nameof(Index));

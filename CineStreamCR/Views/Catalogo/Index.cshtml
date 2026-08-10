@@ -209,6 +209,13 @@
                         "Error en el buscador:",
                         error
                     );
+
+                    if (window.toast)
+                    {
+                        window.toast.error(
+                            "No se pudieron cargar las películas."
+                        );
+                    }
                 }
                 finally
                 {
