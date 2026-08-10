@@ -1,8 +1,44 @@
-﻿@model List<CineStreamCR.DAL.Models.Pelicula>
+@model CineStreamCR.DAL.Dtos.ResultadoPaginado<CineStreamCR.DAL.Models.Pelicula>
+
+@{
+    Dictionary<string, string> filtrosActivos = new Dictionary<string, string>();
+
+    if (ViewBag.TextoActual is string textoActual && !string.IsNullOrWhiteSpace(textoActual))
+    {
+        filtrosActivos["texto"] = textoActual;
+    }
+
+    if (ViewBag.GeneroActual is int generoActual)
+    {
+        filtrosActivos["generoId"] = generoActual.ToString();
+    }
+
+    if (ViewBag.AnioActual is int anioActual)
+    {
+        filtrosActivos["anio"] = anioActual.ToString();
+    }
+
+    if (ViewBag.OrdenActual is string ordenActual && !string.IsNullOrWhiteSpace(ordenActual))
+    {
+        filtrosActivos["orden"] = ordenActual;
+    }
+
+    PaginacionViewModel paginacion = new PaginacionViewModel
+    {
+        PaginaActual = Model.PaginaActual,
+        TotalPaginas = Model.TotalPaginas,
+        TotalElementos = Model.TotalElementos,
+        PrimerElemento = Model.PrimerElemento,
+        UltimoElemento = Model.UltimoElemento,
+        Accion = "Index",
+        Controlador = "Catalogo",
+        Filtros = filtrosActivos
+    };
+}
 
 <div class="lista-peliculas">
 
-    @foreach (var pelicula in Model)
+    @foreach (var pelicula in Model.Elementos)
     {
         <div class="pelicula">
 
@@ -65,7 +101,7 @@
         </div>
     }
 
-    @if (!Model.Any())
+    @if (!Model.Elementos.Any())
     {
         <p class="sin-resultados">
             No se encontraron películas
@@ -74,3 +110,5 @@
     }
 
 </div>
+
+<partial name="_Paginacion" model="paginacion" />

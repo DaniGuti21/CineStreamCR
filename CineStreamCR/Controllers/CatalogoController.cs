@@ -1,6 +1,9 @@
 ﻿using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.DAL.Models;
+using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace CineStreamCR.Controllers
 {
@@ -10,36 +13,42 @@ namespace CineStreamCR.Controllers
         private readonly GeneroService _generoService;
         private readonly IWatchListService _watchListService;
         private readonly ICalificacionService _calificacionService;
+        private readonly CatalogoOptions _opciones;
 
         public CatalogoController(
             PeliculaService peliculaService,
             GeneroService generoService,
             IWatchListService watchListService,
-            ICalificacionService calificacionService)
+            ICalificacionService calificacionService,
+            IOptions<CatalogoOptions> opciones)
         {
             _peliculaService = peliculaService;
             _generoService = generoService;
             _watchListService = watchListService;
             _calificacionService = calificacionService;
+            _opciones = opciones.Value;
         }
 
         public async Task<IActionResult> Index(
             string? texto,
             int? generoId,
             int? anio,
-            string? orden)
+            string? orden,
+            int pagina = 1)
         {
             if (HttpContext.Session.GetInt32("UsuarioId") == null)
             {
                 return RedirectToAction("Index", "Login");
             }
 
-            List<Pelicula> peliculas =
+            ResultadoPaginado<Pelicula> peliculas =
                 await _peliculaService.ObtenerPeliculasFiltradas(
                     texto,
                     generoId,
                     anio,
-                    orden);
+                    orden,
+                    pagina,
+                    _opciones.TamanoPagina);
 
             ViewBag.Generos =
                 await _generoService.ObtenerGeneros();

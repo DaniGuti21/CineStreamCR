@@ -23,12 +23,24 @@ namespace CineStreamCR.DAL.Repositories
                 .ToListAsync();
         }
 
-        public async Task<List<Pelicula>> ObtenerPeliculasFiltradas(
+        public async Task<ResultadoPaginado<Pelicula>> ObtenerPeliculasFiltradas(
             string? texto,
             int? generoId,
             int? anio,
-            string? orden)
+            string? orden,
+            int pagina,
+            int tamanoPagina)
         {
+            if (pagina < 1)
+            {
+                pagina = 1;
+            }
+
+            if (tamanoPagina < 1)
+            {
+                tamanoPagina = 8;
+            }
+
             var query = _context.Peliculas
                 .Include(p => p.Director)
                 .Include(p => p.PeliculaGeneros)
@@ -51,6 +63,15 @@ namespace CineStreamCR.DAL.Repositories
                 query = query.Where(p => p.Anio == anio.Value);
             }
 
+            int totalElementos = await query.CountAsync();
+
+            int totalPaginas = (int)Math.Ceiling(totalElementos / (double)tamanoPagina);
+
+            if (totalPaginas > 0 && pagina > totalPaginas)
+            {
+                pagina = totalPaginas;
+            }
+
             query = orden switch
             {
                 "titulo_desc" => query.OrderByDescending(p => p.Titulo),
@@ -61,7 +82,18 @@ namespace CineStreamCR.DAL.Repositories
                 _ => query.OrderBy(p => p.Titulo) // "titulo_asc" o valor por defecto
             };
 
-            return await query.ToListAsync();
+            List<Pelicula> elementos = await query
+                .Skip((pagina - 1) * tamanoPagina)
+                .Take(tamanoPagina)
+                .ToListAsync();
+
+            return new ResultadoPaginado<Pelicula>
+            {
+                Elementos = elementos,
+                PaginaActual = pagina,
+                TamanoPagina = tamanoPagina,
+                TotalElementos = totalElementos
+            };
         }
 
         // Trae los años distintos que existen en el catálogo, para llenar el dropdown de años

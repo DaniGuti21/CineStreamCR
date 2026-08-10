@@ -1,11 +1,15 @@
 using CineStreamCR.BLL.Services;
 using CineStreamCR.DAL.Data;
 using CineStreamCR.DAL.Repositories;
+using CineStreamCR.Models;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+
+builder.Services.Configure<CatalogoOptions>(
+    builder.Configuration.GetSection(CatalogoOptions.Seccion));
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(

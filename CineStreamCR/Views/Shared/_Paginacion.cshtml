@@ -1,0 +1,121 @@
+@model PaginacionViewModel
+
+@functions {
+    Dictionary<string, string> ConPagina(Dictionary<string, string> filtros, int pagina)
+    {
+        Dictionary<string, string> valores = new Dictionary<string, string>(filtros);
+        valores["pagina"] = pagina.ToString();
+
+        return valores;
+    }
+}
+
+@{
+    int mitad = Model.VentanaPaginas / 2;
+    int inicio = Math.Max(1, Model.PaginaActual - mitad);
+    int fin = Math.Min(Model.TotalPaginas, inicio + Model.VentanaPaginas - 1);
+    inicio = Math.Max(1, fin - Model.VentanaPaginas + 1);
+}
+
+@if (Model.TotalPaginas > 1)
+{
+    <nav class="paginacion" aria-label="Paginación de resultados">
+
+        <p class="paginacion-resumen">
+            Mostrando @Model.PrimerElemento–@Model.UltimoElemento de @Model.TotalElementos
+        </p>
+
+        <ul class="paginacion-lista">
+
+            <li>
+                @if (Model.PaginaActual > 1)
+                {
+                    <a class="paginacion-enlace"
+                       asp-action="@Model.Accion"
+                       asp-controller="@Model.Controlador"
+                       asp-all-route-data="ConPagina(Model.Filtros, Model.PaginaActual - 1)"
+                       data-pagina="@(Model.PaginaActual - 1)"
+                       aria-label="Página anterior">‹</a>
+                }
+                else
+                {
+                    <span class="paginacion-enlace paginacion-deshabilitado" aria-hidden="true">‹</span>
+                }
+            </li>
+
+            @if (inicio > 1)
+            {
+                <li>
+                    <a class="paginacion-enlace"
+                       asp-action="@Model.Accion"
+                       asp-controller="@Model.Controlador"
+                       asp-all-route-data="ConPagina(Model.Filtros, 1)"
+                       data-pagina="1">1</a>
+                </li>
+
+                @if (inicio > 2)
+                {
+                    <li><span class="paginacion-puntos">…</span></li>
+                }
+            }
+
+            @for (int numero = inicio; numero <= fin; numero++)
+            {
+                <li>
+                    @if (numero == Model.PaginaActual)
+                    {
+                        <span class="paginacion-enlace paginacion-activa" aria-current="page">@numero</span>
+                    }
+                    else
+                    {
+                        <a class="paginacion-enlace"
+                           asp-action="@Model.Accion"
+                           asp-controller="@Model.Controlador"
+                           asp-all-route-data="ConPagina(Model.Filtros, numero)"
+                           data-pagina="@numero">@numero</a>
+                    }
+                </li>
+            }
+
+            @if (fin < Model.TotalPaginas)
+            {
+                @if (fin < Model.TotalPaginas - 1)
+                {
+                    <li><span class="paginacion-puntos">…</span></li>
+                }
+
+                <li>
+                    <a class="paginacion-enlace"
+                       asp-action="@Model.Accion"
+                       asp-controller="@Model.Controlador"
+                       asp-all-route-data="ConPagina(Model.Filtros, Model.TotalPaginas)"
+                       data-pagina="@Model.TotalPaginas">@Model.TotalPaginas</a>
+                </li>
+            }
+
+            <li>
+                @if (Model.PaginaActual < Model.TotalPaginas)
+                {
+                    <a class="paginacion-enlace"
+                       asp-action="@Model.Accion"
+                       asp-controller="@Model.Controlador"
+                       asp-all-route-data="ConPagina(Model.Filtros, Model.PaginaActual + 1)"
+                       data-pagina="@(Model.PaginaActual + 1)"
+                       aria-label="Página siguiente">›</a>
+                }
+                else
+                {
+                    <span class="paginacion-enlace paginacion-deshabilitado" aria-hidden="true">›</span>
+                }
+            </li>
+
+        </ul>
+
+    </nav>
+}
+else if (Model.TotalElementos > 0)
+{
+    <p class="paginacion-resumen">
+        @Model.TotalElementos resultado@(Model.TotalElementos == 1 ? "" : "s")
+    </p>
+}

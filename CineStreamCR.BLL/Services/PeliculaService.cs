@@ -18,13 +18,21 @@ namespace CineStreamCR.BLL.Services
             return await _peliculaRepository.ObtenerPeliculas();
         }
 
-        public async Task<List<Pelicula>> ObtenerPeliculasFiltradas(
+        public async Task<ResultadoPaginado<Pelicula>> ObtenerPeliculasFiltradas(
             string? texto,
             int? generoId,
             int? anio,
-            string? orden)
+            string? orden,
+            int pagina,
+            int tamanoPagina)
         {
-            return await _peliculaRepository.ObtenerPeliculasFiltradas(texto, generoId, anio, orden);
+            return await _peliculaRepository.ObtenerPeliculasFiltradas(
+                texto,
+                generoId,
+                anio,
+                orden,
+                pagina,
+                tamanoPagina);
         }
 
         public async Task<List<int>> ObtenerAniosDisponibles()
