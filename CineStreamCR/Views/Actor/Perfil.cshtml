@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.Actor
+@model CineStreamCR.DAL.Dtos.ActorPerfilDto
 
 @{
     ViewData["Title"] =
@@ -17,8 +17,6 @@
 
     <section class="perfil-persona">
 
-        <!-- FOTO -->
-
         <div class="perfil-foto">
 
             @if (!string.IsNullOrWhiteSpace(Model.FotoUrl))
@@ -34,8 +32,6 @@
             }
 
         </div>
-
-        <!-- INFORMACIÓN -->
 
         <div class="perfil-informacion">
 
@@ -67,70 +63,63 @@
 
     </section>
 
-    <!-- PELÍCULAS -->
-
     <section class="peliculas-persona">
 
         <h2>
             Películas en las que participa
         </h2>
 
-        @if (Model.ActorPeliculas.Any())
+        @if (Model.Peliculas.Any())
         {
             <div class="lista-peliculas">
 
-                @foreach (var ap in Model.ActorPeliculas)
+                @foreach (var pelicula in Model.Peliculas)
                 {
-                    if (ap.Pelicula != null)
-                    {
-                        <div class="pelicula">
+                    <div class="pelicula">
 
-                            <div class="poster-pelicula">
+                        <div class="poster-pelicula">
 
-                                @if (!string.IsNullOrWhiteSpace(
-                                    ap.Pelicula.PosterUrl))
-                                {
-                                    <img src="@ap.Pelicula.PosterUrl"
-                                         alt="Poster de @ap.Pelicula.Titulo"
-                                         class="poster-imagen" />
-                                }
-                                else
-                                {
-                                    <span>
-                                        @ap.Pelicula.Titulo
-                                    </span>
-                                }
-
-                            </div>
-
-                            <h3>
-                                @ap.Pelicula.Titulo
-                            </h3>
-
-                            <p>
-                                Año: @ap.Pelicula.Anio
-                            </p>
-
-                            @if (!string.IsNullOrWhiteSpace(
-                                ap.Personaje))
+                            @if (!string.IsNullOrWhiteSpace(pelicula.PosterUrl))
                             {
-                                <p>
-                                    Personaje:
-                                    @ap.Personaje
-                                </p>
+                                <img src="@pelicula.PosterUrl"
+                                     alt="Poster de @pelicula.Titulo"
+                                     class="poster-imagen" />
+                            }
+                            else
+                            {
+                                <span>
+                                    @pelicula.Titulo
+                                </span>
                             }
 
-                            <a asp-controller="Catalogo"
-                               asp-action="Detalle"
-                               asp-route-id="@ap.Pelicula.PeliculaId"
-                               class="boton-ver-detalle">
-
-                                Ver película
-
-                            </a>
-
                         </div>
-                    }
+
+                        <h3>
+                            @pelicula.Titulo
+                        </h3>
+
+                        <p>
+                            Año: @pelicula.Anio
+                        </p>
+
+                        @if (!string.IsNullOrWhiteSpace(pelicula.Personaje))
+                        {
+                            <p>
+                                Personaje:
+                                @pelicula.Personaje
+                            </p>
+                        }
+
+                        <a asp-controller="Catalogo"
+                           asp-action="Detalle"
+                           asp-route-id="@pelicula.PeliculaId"
+                           class="boton-ver-detalle">
+
+                            Ver película
+
+                        </a>
+
+                    </div>
                 }
 
             </div>

@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.WatchList
+﻿@model CineStreamCR.DAL.Dtos.WatchListDto
 @{
     ViewData["Title"] = "Editar WatchList";
 }
@@ -6,6 +6,9 @@
 <h2>Editar WatchList</h2>
 
 <form asp-action="Editar" method="post">
+
+        <div asp-validation-summary="All" class="mensaje-error"></div>
+
     <input type="hidden" asp-for="WatchListId" />
 
     <div class="mb-3">

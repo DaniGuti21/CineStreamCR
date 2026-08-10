@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.Genero
+﻿@model CineStreamCR.DAL.Dtos.GeneroDto
 
 @{
     ViewData["Title"] = "Agregar género";
@@ -11,6 +11,9 @@
     <form asp-action="Crear"
           method="post"
           class="formulario-pelicula">
+
+        <div asp-validation-summary="All" class="mensaje-error"></div>
+
 
         <div class="campo-admin">
 

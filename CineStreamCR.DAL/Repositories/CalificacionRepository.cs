@@ -1,9 +1,7 @@
-﻿using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CineStreamCR.DAL.Repositories
 {
@@ -16,46 +14,51 @@ namespace CineStreamCR.DAL.Repositories
             _context = context;
         }
 
-        public async Task<List<Calificacion>> ObtenerPorPelicula(int peliculaId)
+        public async Task<List<CalificacionDto>> ObtenerPorPelicula(int peliculaId)
         {
             return await _context.Calificaciones
-                .Include(c => c.Usuario)
                 .Where(c => c.PeliculaId == peliculaId)
+                .OrderByDescending(c => c.CalificacionId)
+                .Select(c => new CalificacionDto
+                {
+                    CalificacionId = c.CalificacionId,
+                    Puntuacion = c.Puntuacion,
+                    Resena = c.Resena,
+                    UsuarioNombre = c.Usuario != null ? c.Usuario.Nombre : ""
+                })
                 .ToListAsync();
-        }
-
-        public async Task<Calificacion?> ObtenerPorUsuarioYPelicula(int usuarioId, int peliculaId)
-        {
-            return await _context.Calificaciones
-                .FirstOrDefaultAsync(c => c.UsuarioId == usuarioId && c.PeliculaId == peliculaId);
-        }
-
-        public async Task Agregar(Calificacion calificacion)
-        {
-            _context.Calificaciones.Add(calificacion);
-            await _context.SaveChangesAsync();
-        }
-
-        public async Task<bool> Editar(Calificacion calificacion)
-        {
-            var existente = await _context.Calificaciones.FindAsync(calificacion.CalificacionId);
-            if (existente == null) return false;
-
-            existente.Puntuacion = calificacion.Puntuacion;
-            existente.Resena = calificacion.Resena;
-
-            await _context.SaveChangesAsync();
-            return true;
         }
 
         public async Task<double> ObtenerPromedio(int peliculaId)
         {
-            var calificaciones = await _context.Calificaciones
+            return await _context.Calificaciones
                 .Where(c => c.PeliculaId == peliculaId)
-                .ToListAsync();
+                .Select(c => (double?)c.Puntuacion)
+                .AverageAsync() ?? 0;
+        }
 
-            // Si no hay calificaciones todavía, el promedio es 0
-            return calificaciones.Any() ? calificaciones.Average(c => c.Puntuacion) : 0;
+        public async Task GuardarCalificacion(int usuarioId, int peliculaId, int puntuacion, string resena)
+        {
+            Calificacion? existente = await _context.Calificaciones
+                .FirstOrDefaultAsync(c => c.UsuarioId == usuarioId && c.PeliculaId == peliculaId);
+
+            if (existente is not null)
+            {
+                existente.Puntuacion = puntuacion;
+                existente.Resena = resena;
+            }
+            else
+            {
+                _context.Calificaciones.Add(new Calificacion
+                {
+                    UsuarioId = usuarioId,
+                    PeliculaId = peliculaId,
+                    Puntuacion = puntuacion,
+                    Resena = resena
+                });
+            }
+
+            await _context.SaveChangesAsync();
         }
     }
 }

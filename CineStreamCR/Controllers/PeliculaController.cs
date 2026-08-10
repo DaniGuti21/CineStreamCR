@@ -1,91 +1,61 @@
-﻿using CineStreamCR.BLL.Services;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.Extensions;
-using CineStreamCR.Models;
+using CineStreamCR.Filters;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CineStreamCR.Controllers
 {
+    [SoloAdministrador]
     public class PeliculaController : Controller
     {
-        private readonly PeliculaService _peliculaService;
-        private readonly DirectorService _directorService;
-        private readonly GeneroService _generoService;
+        private readonly IPeliculaService _peliculaService;
+        private readonly IDirectorService _directorService;
+        private readonly IGeneroService _generoService;
 
         public PeliculaController(
-            PeliculaService peliculaService,
-            DirectorService directorService,
-            GeneroService generoService)
+            IPeliculaService peliculaService,
+            IDirectorService directorService,
+            IGeneroService generoService)
         {
             _peliculaService = peliculaService;
             _directorService = directorService;
             _generoService = generoService;
         }
 
-        private bool EsAdministrador()
-        {
-            return HttpContext.Session.GetString("UsuarioRol") == "Administrador";
-        }
-
-        private async Task CargarCombos()
-        {
-            var directores = await _directorService.ObtenerDirectores();
-            ViewBag.Directores = new SelectList(directores, "DirectorId", "Nombre");
-
-            ViewBag.Generos = await _generoService.ObtenerGeneros();
-        }
-
         public async Task<IActionResult> Index()
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
-
-            var peliculas = await _peliculaService.ObtenerPeliculas();
-
-            return View(peliculas);
+            return View(await _peliculaService.ObtenerPeliculas());
         }
 
         [HttpGet]
         public async Task<IActionResult> Crear()
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
-
             await CargarCombos();
 
-            return View(new PeliculaViewModel());
+            return View(new PeliculaFormDto());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Crear(PeliculaViewModel modelo)
+        public async Task<IActionResult> Crear(PeliculaFormDto modelo)
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
-
             if (!ModelState.IsValid)
             {
                 await CargarCombos();
                 return View(modelo);
             }
 
-            Pelicula pelicula = new()
+            Resultado resultado = await _peliculaService.Agregar(modelo);
+
+            if (!resultado.Exito)
             {
-                Titulo = modelo.Titulo,
-                Sinopsis = modelo.Sinopsis,
-                Anio = modelo.Anio,
-                DuracionMinutos = modelo.DuracionMinutos,
-                Calificacion = modelo.Calificacion,
-                PosterUrl = modelo.PosterUrl,
-                VideoUrl = modelo.VideoUrl,
-                DirectorId = modelo.DirectorId
-            };
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                await CargarCombos();
+                return View(modelo);
+            }
 
-            await _peliculaService.Agregar(
-                pelicula,
-                modelo.GenerosSeleccionados);
-
-            TempData.ToastExito("Película agregada correctamente.");
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
@@ -93,66 +63,37 @@ namespace CineStreamCR.Controllers
         [HttpGet]
         public async Task<IActionResult> Editar(int id)
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
+            PeliculaFormDto? pelicula = await _peliculaService.ObtenerParaEditar(id);
 
-            Pelicula? pelicula =
-                await _peliculaService.ObtenerPorId(id);
-
-            if (pelicula == null)
-                return NotFound();
-
-            PeliculaViewModel modelo = new()
+            if (pelicula is null)
             {
-                PeliculaId = pelicula.PeliculaId,
-                Titulo = pelicula.Titulo,
-                Sinopsis = pelicula.Sinopsis,
-                Anio = pelicula.Anio,
-                DuracionMinutos = pelicula.DuracionMinutos,
-                Calificacion = pelicula.Calificacion,
-                PosterUrl = pelicula.PosterUrl,
-                VideoUrl = pelicula.VideoUrl,
-                DirectorId = pelicula.DirectorId,
-                GenerosSeleccionados = pelicula.PeliculaGeneros
-                    .Select(x => x.GeneroId)
-                    .ToList()
-            };
+                return NotFound();
+            }
 
             await CargarCombos();
 
-            return View(modelo);
+            return View(pelicula);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(PeliculaViewModel modelo)
+        public async Task<IActionResult> Editar(PeliculaFormDto modelo)
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
-
             if (!ModelState.IsValid)
             {
                 await CargarCombos();
                 return View(modelo);
             }
 
-            Pelicula pelicula = new()
+            Resultado resultado = await _peliculaService.Editar(modelo);
+
+            if (!resultado.Exito)
             {
-                PeliculaId = modelo.PeliculaId,
-                Titulo = modelo.Titulo,
-                Sinopsis = modelo.Sinopsis,
-                Anio = modelo.Anio,
-                DuracionMinutos = modelo.DuracionMinutos,
-                Calificacion = modelo.Calificacion,
-                PosterUrl = modelo.PosterUrl,
-                VideoUrl = modelo.VideoUrl,
-                DirectorId = modelo.DirectorId
-            };
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                await CargarCombos();
+                return View(modelo);
+            }
 
-            await _peliculaService.Editar(
-                pelicula,
-                modelo.GenerosSeleccionados);
-
-            TempData.ToastExito("Película actualizada correctamente.");
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
@@ -160,29 +101,33 @@ namespace CineStreamCR.Controllers
         [HttpGet]
         public async Task<IActionResult> Eliminar(int id)
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
+            PeliculaAdminDto? pelicula = await _peliculaService.ObtenerAdminPorId(id);
 
-            var pelicula = await _peliculaService.ObtenerPorId(id);
-
-            if (pelicula == null)
-                return NotFound();
-
-            return View(pelicula);
+            return pelicula is null ? NotFound() : View(pelicula);
         }
 
         [HttpPost]
         [ActionName("Eliminar")]
         public async Task<IActionResult> EliminarConfirmado(int id)
         {
-            if (!EsAdministrador())
-                return RedirectToAction("Index", "Catalogo");
+            Resultado resultado = await _peliculaService.Eliminar(id);
 
-            await _peliculaService.Eliminar(id);
-
-            TempData.ToastExito("Película eliminada correctamente.");
+            if (resultado.Exito)
+            {
+                TempData.ToastExito(resultado.Mensaje);
+            }
+            else
+            {
+                TempData.ToastError(resultado.Mensaje);
+            }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        private async Task CargarCombos()
+        {
+            ViewBag.Directores = await _directorService.ObtenerParaCombo();
+            ViewBag.Generos = await _generoService.ObtenerParaCombo();
         }
     }
 }

@@ -1,17 +1,13 @@
-﻿@using CineStreamCR.DAL.Models
-@model Pelicula
+@model CineStreamCR.Models.CatalogoDetalleViewModel
 
 @{
-    ViewData["Title"] = Model.Titulo;
+    ViewData["Title"] = Model.Pelicula.Titulo;
 
-    var watchLists =
-        (List<WatchList>)ViewBag.WatchLists;
+    var pelicula = Model.Pelicula;
 
-    var watchListIds =
-        (List<int>)ViewBag.WatchListIds;
-
-    var calificaciones =
-        (List<Calificacion>)ViewBag.Calificaciones;
+    var listasDisponibles = Model.WatchLists
+        .Where(w => !Model.WatchListIdsConPelicula.Contains(w.Id))
+        .ToList();
 }
 
 <div class="contenedor-detalle-pelicula">
@@ -24,64 +20,60 @@
 
     <section class="detalle-pelicula">
 
-        <!-- POSTER -->
         <div class="detalle-poster">
 
-            @if (!string.IsNullOrWhiteSpace(Model.PosterUrl))
+            @if (!string.IsNullOrWhiteSpace(pelicula.PosterUrl))
             {
-                <img src="@Model.PosterUrl"
-                     alt="Poster de @Model.Titulo" />
+                <img src="@pelicula.PosterUrl"
+                     alt="Poster de @pelicula.Titulo" />
             }
             else
             {
                 <div class="poster-placeholder">
-                    @Model.Titulo
+                    @pelicula.Titulo
                 </div>
             }
 
         </div>
 
-        <!-- INFORMACIÓN -->
         <div class="detalle-informacion">
 
-            <h1>@Model.Titulo</h1>
+            <h1>@pelicula.Titulo</h1>
 
             <p class="detalle-sinopsis">
-                @Model.Sinopsis
+                @pelicula.Sinopsis
             </p>
 
             <div class="detalle-datos">
 
                 <span>
                     <strong>Año:</strong>
-                    @Model.Anio
+                    @pelicula.Anio
                 </span>
 
                 <span>
                     <strong>Duración:</strong>
-                    @Model.DuracionMinutos minutos
+                    @pelicula.DuracionMinutos minutos
                 </span>
 
                 <span>
                     <strong>Calificación:</strong>
-                    @Model.Calificacion
+                    @pelicula.Calificacion
                 </span>
 
             </div>
 
-            <!-- DIRECTOR -->
-
             <p>
                 <strong>Director:</strong>
 
-                @if (Model.Director != null)
+                @if (pelicula.DirectorId.HasValue)
                 {
                     <a asp-controller="Director"
                        asp-action="Perfil"
-                       asp-route-id="@Model.Director.DirectorId"
+                       asp-route-id="@pelicula.DirectorId"
                        class="enlace-persona">
 
-                        @Model.Director.Nombre
+                        @pelicula.DirectorNombre
 
                     </a>
                 }
@@ -92,18 +84,16 @@
 
             </p>
 
-            <!-- GÉNEROS -->
-
             <div class="detalle-generos">
 
                 <strong>Géneros:</strong>
 
-                @if (Model.PeliculaGeneros.Any())
+                @if (pelicula.Generos.Any())
                 {
-                    @foreach (var pg in Model.PeliculaGeneros)
+                    @foreach (var genero in pelicula.Generos)
                     {
                         <span class="etiqueta-genero">
-                            @pg.Genero?.Nombre
+                            @genero.Nombre
                         </span>
                     }
                 }
@@ -114,36 +104,31 @@
 
             </div>
 
-            <!-- ACTORES -->
-
             <div class="detalle-actores">
 
                 <strong>Actores:</strong>
 
-                @if (Model.ActorPeliculas.Any())
+                @if (pelicula.Actores.Any())
                 {
                     <div class="lista-actores-detalle">
 
-                        @foreach (var ap in Model.ActorPeliculas)
+                        @foreach (var actor in pelicula.Actores)
                         {
-                            if (ap.Actor != null)
-                            {
-                                <a asp-controller="Actor"
-                                   asp-action="Perfil"
-                                   asp-route-id="@ap.Actor.ActorId"
-                                   class="actor-detalle">
+                            <a asp-controller="Actor"
+                               asp-action="Perfil"
+                               asp-route-id="@actor.ActorId"
+                               class="actor-detalle">
 
-                                    @ap.Actor.Nombre
+                                @actor.Nombre
 
-                                    @if (!string.IsNullOrWhiteSpace(ap.Personaje))
-                                    {
-                                        <small>
-                                            como @ap.Personaje
-                                        </small>
-                                    }
+                                @if (!string.IsNullOrWhiteSpace(actor.Personaje))
+                                {
+                                    <small>
+                                        como @actor.Personaje
+                                    </small>
+                                }
 
-                                </a>
-                            }
+                            </a>
                         }
 
                     </div>
@@ -155,39 +140,32 @@
 
             </div>
 
-            <!-- ACCIONES -->
-
             <div class="acciones-detalle">
 
-                <!-- REPRODUCTOR -->
-
-                <a asp-controller="Reproductor"
-                   asp-action="Ver"
-                   asp-route-id="@Model.PeliculaId"
-                   class="boton-reproducir"
-                   data-carga="Abriendo el reproductor...">
-
-                    ▶ Reproducir película
-
-                </a>
-
-                @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+                @if (!string.IsNullOrWhiteSpace(pelicula.VideoUrl))
                 {
+                    <a asp-controller="Reproductor"
+                       asp-action="Ver"
+                       asp-route-id="@pelicula.PeliculaId"
+                       class="boton-reproducir"
+                       data-carga="Abriendo el reproductor...">
+
+                        ▶ Reproducir película
+
+                    </a>
+
                     <button type="button"
                             class="boton-mini-reproductor"
-                            data-mini-reproductor="@Model.PeliculaId">
+                            data-mini-reproductor="@pelicula.PeliculaId">
 
                         ▶ Reproducir aquí
 
                     </button>
                 }
 
-                <!-- WATCHLIST -->
-
                 <div class="watchlist-detalle">
 
-                    @if (watchLists.Any(
-                        w => !watchListIds.Contains(w.WatchListId)))
+                    @if (listasDisponibles.Any())
                     {
                         <form asp-controller="WatchList"
                               asp-action="AgregarPelicula"
@@ -195,7 +173,7 @@
 
                             <input type="hidden"
                                    name="peliculaId"
-                                   value="@Model.PeliculaId" />
+                                   value="@pelicula.PeliculaId" />
 
                             <input type="hidden"
                                    name="returnUrl"
@@ -209,27 +187,9 @@
                                     name="watchListId"
                                     required>
 
-                                @foreach (var lista in watchLists)
+                                @foreach (var lista in listasDisponibles)
                                 {
-                                    if (watchListIds.Contains(
-                                        lista.WatchListId))
-                                    {
-                                        <option value="@lista.WatchListId"
-                                                disabled>
-
-                                            ✓ @lista.Nombre
-                                            (ya agregada)
-
-                                        </option>
-                                    }
-                                    else
-                                    {
-                                        <option value="@lista.WatchListId">
-
-                                            @lista.Nombre
-
-                                        </option>
-                                    }
+                                    <option value="@lista.Id">@lista.Texto</option>
                                 }
 
                             </select>
@@ -243,7 +203,7 @@
 
                         </form>
                     }
-                    else if (!watchLists.Any())
+                    else if (!Model.WatchLists.Any())
                     {
                         <p>
                             No tienes WatchLists creadas.
@@ -280,18 +240,9 @@
 
     </section>
 
-    <!-- CALIFICACIONES -->
-
     <section class="seccion-calificaciones">
 
-        @{
-            ViewData["PeliculaId"] =
-                Model.PeliculaId;
-        }
-
-        <partial name="~/Views/Calificacion/_FormularioCalificacion.cshtml"
-                 model="calificaciones"
-                 view-data="ViewData" />
+        <partial name="~/Views/Calificacion/_FormularioCalificacion.cshtml" model="Model" />
 
     </section>
 

@@ -1,9 +1,7 @@
-﻿using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CineStreamCR.DAL.Repositories
 {
@@ -16,21 +14,75 @@ namespace CineStreamCR.DAL.Repositories
             _context = context;
         }
 
-        public async Task<List<WatchList>> ObtenerPorUsuario(int usuarioId)
+        public async Task<List<WatchListDto>> ObtenerPorUsuario(int usuarioId)
         {
             return await _context.WatchLists
-                .Include(w => w.WatchListPeliculas)
-                    .ThenInclude(wp => wp.Pelicula)
                 .Where(w => w.UsuarioId == usuarioId)
+                .OrderBy(w => w.Nombre)
+                .Select(w => new WatchListDto
+                {
+                    WatchListId = w.WatchListId,
+                    Nombre = w.Nombre,
+                    Descripcion = w.Descripcion,
+                    CantidadPeliculas = w.WatchListPeliculas.Count
+                })
                 .ToListAsync();
         }
 
-        public async Task<WatchList?> ObtenerPorId(int id)
+        public async Task<WatchListDto?> ObtenerDtoPorId(int id, int usuarioId)
         {
             return await _context.WatchLists
-                .Include(w => w.WatchListPeliculas)
-                    .ThenInclude(wp => wp.Pelicula)
-                .FirstOrDefaultAsync(w => w.WatchListId == id);
+                .Where(w => w.WatchListId == id && w.UsuarioId == usuarioId)
+                .Select(w => new WatchListDto
+                {
+                    WatchListId = w.WatchListId,
+                    Nombre = w.Nombre,
+                    Descripcion = w.Descripcion,
+                    CantidadPeliculas = w.WatchListPeliculas.Count
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<WatchListDetalleDto?> ObtenerDetalle(int id, int usuarioId)
+        {
+            return await _context.WatchLists
+                .Where(w => w.WatchListId == id && w.UsuarioId == usuarioId)
+                .Select(w => new WatchListDetalleDto
+                {
+                    WatchListId = w.WatchListId,
+                    Nombre = w.Nombre,
+                    Descripcion = w.Descripcion,
+                    Peliculas = w.WatchListPeliculas
+                        .OrderBy(wp => wp.Pelicula!.Titulo)
+                        .Select(wp => new WatchListPeliculaDto
+                        {
+                            PeliculaId = wp.PeliculaId,
+                            Titulo = wp.Pelicula!.Titulo,
+                            PosterUrl = wp.Pelicula.PosterUrl,
+                            Anio = wp.Pelicula.Anio
+                        })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<List<ComboDto>> ObtenerParaCombo(int usuarioId)
+        {
+            return await _context.WatchLists
+                .Where(w => w.UsuarioId == usuarioId)
+                .OrderBy(w => w.Nombre)
+                .Select(w => new ComboDto
+                {
+                    Id = w.WatchListId,
+                    Texto = w.Nombre
+                })
+                .ToListAsync();
+        }
+
+        public async Task<bool> PerteneceAUsuario(int watchListId, int usuarioId)
+        {
+            return await _context.WatchLists
+                .AnyAsync(w => w.WatchListId == watchListId && w.UsuarioId == usuarioId);
         }
 
         public async Task Crear(WatchList watchList)
@@ -39,34 +91,43 @@ namespace CineStreamCR.DAL.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> Editar(WatchList watchList)
+        public async Task Editar(int watchListId, string nombre, string descripcion)
         {
-            var existente = await _context.WatchLists.FindAsync(watchList.WatchListId);
-            if (existente == null) return false;
+            WatchList? watchList = await _context.WatchLists.FindAsync(watchListId);
 
-            existente.Nombre = watchList.Nombre;
-            existente.Descripcion = watchList.Descripcion;
+            if (watchList is null)
+            {
+                return;
+            }
+
+            watchList.Nombre = nombre;
+            watchList.Descripcion = descripcion;
 
             await _context.SaveChangesAsync();
-            return true;
         }
 
-        public async Task<bool> Eliminar(int id)
+        public async Task Eliminar(int id)
         {
-            var watchList = await _context.WatchLists.FindAsync(id);
-            if (watchList == null) return false;
+            WatchList? watchList = await _context.WatchLists.FindAsync(id);
+
+            if (watchList is null)
+            {
+                return;
+            }
 
             _context.WatchLists.Remove(watchList);
             await _context.SaveChangesAsync();
-            return true;
         }
 
         public async Task<bool> AgregarPelicula(int watchListId, int peliculaId)
         {
-            var yaExiste = await _context.WatchListPeliculas
+            bool yaExiste = await _context.WatchListPeliculas
                 .AnyAsync(wp => wp.WatchListId == watchListId && wp.PeliculaId == peliculaId);
 
-            if (yaExiste) return true;
+            if (yaExiste)
+            {
+                return false;
+            }
 
             _context.WatchListPeliculas.Add(new WatchListPelicula
             {
@@ -75,19 +136,22 @@ namespace CineStreamCR.DAL.Repositories
             });
 
             await _context.SaveChangesAsync();
+
             return true;
         }
 
-        public async Task<bool> QuitarPelicula(int watchListId, int peliculaId)
+        public async Task QuitarPelicula(int watchListId, int peliculaId)
         {
-            var relacion = await _context.WatchListPeliculas
+            WatchListPelicula? relacion = await _context.WatchListPeliculas
                 .FirstOrDefaultAsync(wp => wp.WatchListId == watchListId && wp.PeliculaId == peliculaId);
 
-            if (relacion == null) return false;
+            if (relacion is null)
+            {
+                return;
+            }
 
             _context.WatchListPeliculas.Remove(relacion);
             await _context.SaveChangesAsync();
-            return true;
         }
 
         public async Task<List<int>> ObtenerWatchListIdsConPelicula(int usuarioId, int peliculaId)

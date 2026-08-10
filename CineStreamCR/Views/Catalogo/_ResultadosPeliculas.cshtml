@@ -1,4 +1,4 @@
-@model CineStreamCR.DAL.Dtos.ResultadoPaginado<CineStreamCR.DAL.Models.Pelicula>
+@model CineStreamCR.DAL.Dtos.ResultadoPaginado<CineStreamCR.DAL.Dtos.PeliculaTarjetaDto>
 
 @{
     Dictionary<string, string> filtrosActivos = new Dictionary<string, string>();
@@ -44,8 +44,7 @@
 
             <div class="poster-pelicula">
 
-                @if (!string.IsNullOrWhiteSpace(
-                    pelicula.PosterUrl))
+                @if (!string.IsNullOrWhiteSpace(pelicula.PosterUrl))
                 {
                     <img src="@pelicula.PosterUrl"
                          alt="Poster de @pelicula.Titulo"
@@ -87,7 +86,7 @@
 
             </a>
 
-            @if (!string.IsNullOrWhiteSpace(pelicula.VideoUrl))
+            @if (pelicula.TieneVideo)
             {
                 <button type="button"
                         class="boton-mini-reproductor"

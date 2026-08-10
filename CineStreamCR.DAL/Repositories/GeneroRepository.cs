@@ -1,10 +1,11 @@
-﻿using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace CineStreamCR.DAL.Repositories
 {
-    public class GeneroRepository
+    public class GeneroRepository : IGeneroRepository
     {
         private readonly AppDbContext _context;
 
@@ -13,18 +14,59 @@ namespace CineStreamCR.DAL.Repositories
             _context = context;
         }
 
-        public async Task<List<Genero>> ObtenerGeneros()
+        public async Task<List<GeneroDto>> ObtenerGeneros()
         {
             return await _context.Generos
                 .OrderBy(g => g.Nombre)
+                .Select(g => new GeneroDto
+                {
+                    GeneroId = g.GeneroId,
+                    Nombre = g.Nombre,
+                    CantidadPeliculas = g.PeliculaGeneros.Count
+                })
                 .ToListAsync();
         }
 
-        public async Task<Genero?> ObtenerPorId(int id)
+        public async Task<List<ComboDto>> ObtenerParaCombo()
         {
             return await _context.Generos
-                .Include(g => g.PeliculaGeneros)
+                .OrderBy(g => g.Nombre)
+                .Select(g => new ComboDto
+                {
+                    Id = g.GeneroId,
+                    Texto = g.Nombre
+                })
+                .ToListAsync();
+        }
+
+        public async Task<GeneroDto?> ObtenerDtoPorId(int id)
+        {
+            return await _context.Generos
+                .Where(g => g.GeneroId == id)
+                .Select(g => new GeneroDto
+                {
+                    GeneroId = g.GeneroId,
+                    Nombre = g.Nombre,
+                    CantidadPeliculas = g.PeliculaGeneros.Count
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<Genero?> ObtenerEntidadPorId(int id)
+        {
+            return await _context.Generos
                 .FirstOrDefaultAsync(g => g.GeneroId == id);
+        }
+
+        public async Task<bool> ExisteNombre(string nombre, int idExcluido)
+        {
+            return await _context.Generos
+                .AnyAsync(g => g.Nombre == nombre && g.GeneroId != idExcluido);
+        }
+
+        public async Task<bool> TienePeliculas(int id)
+        {
+            return await _context.PeliculaGeneros.AnyAsync(pg => pg.GeneroId == id);
         }
 
         public async Task Agregar(Genero genero)
@@ -35,30 +77,21 @@ namespace CineStreamCR.DAL.Repositories
 
         public async Task Editar(Genero genero)
         {
-            _context.Generos.Update(genero);
+            _context.Entry(genero).State = EntityState.Modified;
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> Eliminar(int id)
+        public async Task Eliminar(int id)
         {
-            Genero? genero = await _context.Generos
-                .Include(g => g.PeliculaGeneros)
-                .FirstOrDefaultAsync(g => g.GeneroId == id);
+            Genero? genero = await _context.Generos.FindAsync(id);
 
-            if (genero == null)
+            if (genero is null)
             {
-                return false;
-            }
-
-            if (genero.PeliculaGeneros.Count > 0)
-            {
-                return false;
+                return;
             }
 
             _context.Generos.Remove(genero);
             await _context.SaveChangesAsync();
-
-            return true;
         }
     }
 }

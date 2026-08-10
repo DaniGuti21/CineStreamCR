@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.Director
+﻿@model CineStreamCR.DAL.Dtos.DirectorDto
 
 @{
     ViewData["Title"] = "Agregar director";
@@ -12,6 +12,9 @@
           asp-action="Crear"
           method="post"
           class="formulario-pelicula">
+
+        <div asp-validation-summary="All" class="mensaje-error"></div>
+
 
         <div class="campo-admin">
             <label asp-for="Nombre">Nombre</label>

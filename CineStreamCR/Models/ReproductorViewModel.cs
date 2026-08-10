@@ -1,11 +1,13 @@
-﻿using CineStreamCR.DAL.Models;
+using CineStreamCR.DAL.Dtos;
 
 namespace CineStreamCR.Models
 {
     public class ReproductorViewModel
     {
-        public Pelicula Pelicula { get; set; } = null!;
+        public PeliculaDetalleDto Pelicula { get; set; } = new PeliculaDetalleDto();
+
         public int? PeliculaAnteriorId { get; set; }
+
         public int? PeliculaSiguienteId { get; set; }
     }
 }

@@ -79,10 +79,16 @@
                 </span>
             }
 
-            <a asp-controller="Login"
-               asp-action="CerrarSesion">
-                Salir
-            </a>
+            <form asp-controller="Login"
+                  asp-action="CerrarSesion"
+                  method="post"
+                  class="formulario-salir">
+
+                <button type="submit" class="boton-salir">
+                    Salir
+                </button>
+
+            </form>
 
         </div>
 

@@ -1,9 +1,14 @@
-﻿using CineStreamCR.BLL.Services;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
+using CineStreamCR.Extensions;
+using CineStreamCR.Filters;
+using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
 {
+    [SesionRequerida]
     public class WatchListController : Controller
     {
         private readonly IWatchListService _watchListService;
@@ -13,150 +18,149 @@ namespace CineStreamCR.Controllers
             _watchListService = watchListService;
         }
 
-        // Obtiene el usuario logueado desde la sesión; redirige al Login si no hay sesión activa
-        private int? ObtenerUsuarioId()
-        {
-            return HttpContext.Session.GetInt32("UsuarioId");
-        }
+        private int UsuarioId =>
+            HttpContext.Session.GetInt32(SesionClaves.UsuarioId)!.Value;
 
         public async Task<IActionResult> Index()
         {
-            var usuarioId = ObtenerUsuarioId();
-            if (usuarioId == null)
-                return RedirectToAction("Index", "Login");
-
-            var listas = await _watchListService.ObtenerPorUsuario(usuarioId.Value);
-            return View(listas);
+            return View(await _watchListService.ObtenerPorUsuario(UsuarioId));
         }
 
         public async Task<IActionResult> Detalle(int id)
         {
-            var usuarioId = ObtenerUsuarioId();
-            if (usuarioId == null)
-                return RedirectToAction("Index", "Login");
+            WatchListDetalleDto? lista = await _watchListService.ObtenerDetalle(id, UsuarioId);
 
-            var lista = await _watchListService.ObtenerPorId(id);
-
-            if (lista == null || lista.UsuarioId != usuarioId)
-                return NotFound();
-
-            return View(lista);
+            return lista is null ? NotFound() : View(lista);
         }
 
+        [HttpGet]
         public IActionResult Crear()
         {
-            if (ObtenerUsuarioId() == null)
-                return RedirectToAction("Index", "Login");
-
-            return View(new WatchList());
+            return View(new WatchListDto());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Crear(WatchList watchList)
+        public async Task<IActionResult> Crear(WatchListDto modelo)
         {
-            var usuarioId = ObtenerUsuarioId();
-            if (usuarioId == null)
-                return RedirectToAction("Index", "Login");
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
 
-            watchList.UsuarioId = usuarioId.Value;
-            await _watchListService.Crear(watchList);
+            Resultado resultado = await _watchListService.Crear(modelo, UsuarioId);
+
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
         public async Task<IActionResult> Editar(int id)
         {
-            var usuarioId = ObtenerUsuarioId();
-            if (usuarioId == null)
-                return RedirectToAction("Index", "Login");
+            WatchListDto? lista = await _watchListService.ObtenerPorId(id, UsuarioId);
 
-            var lista = await _watchListService.ObtenerPorId(id);
-
-            if (lista == null || lista.UsuarioId != usuarioId)
-                return NotFound();
-
-            return View(lista);
+            return lista is null ? NotFound() : View(lista);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(WatchList watchList)
+        public async Task<IActionResult> Editar(WatchListDto modelo)
         {
-            await _watchListService.Editar(watchList);
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+
+            Resultado resultado = await _watchListService.Editar(modelo, UsuarioId);
+
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
+
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
         public async Task<IActionResult> Eliminar(int id)
         {
-            var usuarioId = ObtenerUsuarioId();
-            if (usuarioId == null)
-                return RedirectToAction("Index", "Login");
+            WatchListDto? lista = await _watchListService.ObtenerPorId(id, UsuarioId);
 
-            var lista = await _watchListService.ObtenerPorId(id);
-
-            if (lista == null || lista.UsuarioId != usuarioId)
-                return NotFound();
-
-            return View(lista);
+            return lista is null ? NotFound() : View(lista);
         }
 
-        [HttpPost, ActionName("Eliminar")]
+        [HttpPost]
+        [ActionName("Eliminar")]
         public async Task<IActionResult> EliminarConfirmado(int id)
         {
-            await _watchListService.Eliminar(id);
+            Resultado resultado = await _watchListService.Eliminar(id, UsuarioId);
+
+            if (resultado.Exito)
+            {
+                TempData.ToastExito(resultado.Mensaje);
+            }
+            else
+            {
+                TempData.ToastError(resultado.Mensaje);
+            }
+
             return RedirectToAction(nameof(Index));
         }
 
-        // Quita una película desde la vista de detalle de la WatchList
         [HttpPost]
         public async Task<IActionResult> QuitarPelicula(int watchListId, int peliculaId)
         {
-            await _watchListService.QuitarPelicula(watchListId, peliculaId);
+            Resultado resultado = await _watchListService.QuitarPelicula(
+                watchListId,
+                peliculaId,
+                UsuarioId);
+
+            if (resultado.Exito)
+            {
+                TempData.ToastExito(resultado.Mensaje);
+            }
+            else
+            {
+                TempData.ToastError(resultado.Mensaje);
+            }
+
             return RedirectToAction(nameof(Detalle), new { id = watchListId });
         }
 
-        // Endpoint reutilizable: agregar una película a una WatchList específica (usado desde el catálogo/detalle de película)
-      
         [HttpPost]
         public async Task<IActionResult> AgregarPelicula(
             int watchListId,
             int peliculaId,
             string? returnUrl)
         {
-            var usuarioId = ObtenerUsuarioId();
-
-            if (usuarioId == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-
-            // Buscar la WatchList
-            var watchList =
-                await _watchListService.ObtenerPorId(watchListId);
-
-            // Verificar que exista y pertenezca al usuario
-            if (watchList == null ||
-                watchList.UsuarioId != usuarioId.Value)
-            {
-                return Forbid();
-            }
-
-            // Agregar la película
-            await _watchListService.AgregarPelicula(
+            Resultado resultado = await _watchListService.AgregarPelicula(
                 watchListId,
-                peliculaId);
+                peliculaId,
+                UsuarioId);
 
-            // Regresar al lugar desde donde se hizo la acción
-            if (!string.IsNullOrEmpty(returnUrl) &&
-                Url.IsLocalUrl(returnUrl))
+            if (resultado.Exito)
+            {
+                TempData.ToastExito(resultado.Mensaje);
+            }
+            else
+            {
+                TempData.ToastAdvertencia(resultado.Mensaje);
+            }
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
                 return Redirect(returnUrl);
             }
 
-            // Si no hay returnUrl válido, regresar al detalle
-            return RedirectToAction(
-                "Detalle",
-                "Catalogo",
-                new { id = peliculaId });
+            return RedirectToAction("Detalle", "Catalogo", new { id = peliculaId });
         }
     }
 }

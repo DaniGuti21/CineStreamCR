@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.WatchList
+﻿@model CineStreamCR.DAL.Dtos.WatchListDetalleDto
 @{
     ViewData["Title"] = Model.Nombre;
 }
@@ -7,18 +7,18 @@
 <p class="text-muted">@Model.Descripcion</p>
 
 <div class="row">
-    @foreach (var wp in Model.WatchListPeliculas)
+    @foreach (var wp in Model.Peliculas)
     {
         <div class="col-md-3 mb-3">
             <div class="card bg-dark text-white h-100">
-                <img src="@wp.Pelicula!.PosterUrl" class="card-img-top" alt="@wp.Pelicula.Titulo" />
+                <img src="@wp.PosterUrl" class="card-img-top" alt="@wp.Titulo" />
                 <div class="card-body">
-                    <h6 class="card-title">@wp.Pelicula.Titulo</h6>
-                    <p class="text-muted">@wp.Pelicula.Anio</p>
-                    <a asp-controller="Catalogo" asp-action="Detalle" asp-route-id="@wp.Pelicula.PeliculaId" class="btn btn-sm btn-secondary">Ver detalle</a>
+                    <h6 class="card-title">@wp.Titulo</h6>
+                    <p class="text-muted">@wp.Anio</p>
+                    <a asp-controller="Catalogo" asp-action="Detalle" asp-route-id="@wp.PeliculaId" class="btn btn-sm btn-secondary">Ver detalle</a>
                     <form asp-action="QuitarPelicula" method="post" class="d-inline">
                         <input type="hidden" name="watchListId" value="@Model.WatchListId" />
-                        <input type="hidden" name="peliculaId" value="@wp.Pelicula.PeliculaId" />
+                        <input type="hidden" name="peliculaId" value="@wp.PeliculaId" />
                         <button type="submit" class="btn btn-sm btn-danger">Quitar</button>
                     </form>
                 </div>
@@ -27,7 +27,7 @@
     }
 </div>
 
-@if (!Model.WatchListPeliculas.Any())
+@if (!Model.Peliculas.Any())
 {
     <p>Esta WatchList todavía no tiene películas. Agrega desde el catálogo o el detalle de una película.</p>
 }

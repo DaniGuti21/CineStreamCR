@@ -1,9 +1,13 @@
-﻿using CineStreamCR.BLL.Services;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
 using CineStreamCR.Extensions;
+using CineStreamCR.Filters;
+using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
 {
+    [SesionRequerida]
     public class CalificacionController : Controller
     {
         private readonly ICalificacionService _calificacionService;
@@ -13,32 +17,27 @@ namespace CineStreamCR.Controllers
             _calificacionService = calificacionService;
         }
 
-        private int? ObtenerUsuarioId()
-        {
-            return HttpContext.Session.GetInt32("UsuarioId");
-        }
-
-        // Guarda o actualiza la calificación/reseña del usuario logueado para una película,
-        // y redirige de vuelta al detalle de esa película
         [HttpPost]
         public async Task<IActionResult> Guardar(int peliculaId, int puntuacion, string? resena)
         {
-            var usuarioId = ObtenerUsuarioId();
-            if (usuarioId == null)
-                return RedirectToAction("Index", "Login");
+            int usuarioId = HttpContext.Session.GetInt32(SesionClaves.UsuarioId)!.Value;
 
-            if (puntuacion < 1 || puntuacion > 10)
+            Resultado resultado = await _calificacionService.GuardarCalificacion(
+                usuarioId,
+                peliculaId,
+                puntuacion,
+                resena);
+
+            if (resultado.Exito)
             {
-                TempData.ToastAdvertencia("La puntuación debe estar entre 1 y 10.");
-                return RedirectToAction("Detalle", "Catalogo", new { id = peliculaId });
+                TempData.ToastExito(resultado.Mensaje);
             }
-
-            await _calificacionService.GuardarCalificacion(usuarioId.Value, peliculaId, puntuacion, resena ?? string.Empty);
-
-            TempData.ToastExito("Tu calificación se guardó correctamente.");
+            else
+            {
+                TempData.ToastAdvertencia(resultado.Mensaje);
+            }
 
             return RedirectToAction("Detalle", "Catalogo", new { id = peliculaId });
         }
-        public IActionResult Prueba() => View();
     }
 }

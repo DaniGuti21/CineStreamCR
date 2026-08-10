@@ -1,24 +1,30 @@
-﻿using CineStreamCR.DAL.Dtos;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.DAL.Repositories;
 
 namespace CineStreamCR.BLL.Services
 {
-    public class PeliculaService
+    public class PeliculaService : IPeliculaService
     {
-        private readonly PeliculaRepository _peliculaRepository;
+        private const int AnioMinimo = 1888;
 
-        public PeliculaService(PeliculaRepository peliculaRepository)
+        private readonly IPeliculaRepository _peliculaRepository;
+        private readonly IDirectorRepository _directorRepository;
+
+        public PeliculaService(
+            IPeliculaRepository peliculaRepository,
+            IDirectorRepository directorRepository)
         {
             _peliculaRepository = peliculaRepository;
+            _directorRepository = directorRepository;
         }
 
-        public async Task<List<Pelicula>> ObtenerPeliculas()
+        public Task<List<PeliculaAdminDto>> ObtenerPeliculas()
         {
-            return await _peliculaRepository.ObtenerPeliculas();
+            return _peliculaRepository.ObtenerPeliculas();
         }
 
-        public async Task<ResultadoPaginado<Pelicula>> ObtenerPeliculasFiltradas(
+        public Task<ResultadoPaginado<PeliculaTarjetaDto>> ObtenerPeliculasFiltradas(
             string? texto,
             int? generoId,
             int? anio,
@@ -26,7 +32,7 @@ namespace CineStreamCR.BLL.Services
             int pagina,
             int tamanoPagina)
         {
-            return await _peliculaRepository.ObtenerPeliculasFiltradas(
+            return _peliculaRepository.ObtenerPeliculasFiltradas(
                 texto,
                 generoId,
                 anio,
@@ -35,52 +41,118 @@ namespace CineStreamCR.BLL.Services
                 tamanoPagina);
         }
 
-        public async Task<List<int>> ObtenerAniosDisponibles()
+        public Task<List<int>> ObtenerAniosDisponibles()
         {
-            return await _peliculaRepository.ObtenerAniosDisponibles();
+            return _peliculaRepository.ObtenerAniosDisponibles();
         }
 
-        public async Task<Pelicula?> ObtenerPorId(int id)
+        public Task<PeliculaDetalleDto?> ObtenerDetalle(int id)
         {
-            return await _peliculaRepository.ObtenerPorId(id);
+            return _peliculaRepository.ObtenerDetalle(id);
         }
 
-        public async Task<MiniReproductorDto?> ObtenerParaMiniReproductor(int id)
+        public Task<PeliculaFormDto?> ObtenerParaEditar(int id)
         {
-            return await _peliculaRepository.ObtenerParaMiniReproductor(id);
+            return _peliculaRepository.ObtenerParaEditar(id);
         }
 
-        public async Task<Pelicula?> ObtenerAnterior(int peliculaIdActual)
+        public Task<PeliculaAdminDto?> ObtenerAdminPorId(int id)
         {
-            return await _peliculaRepository.ObtenerAnterior(peliculaIdActual);
+            return _peliculaRepository.ObtenerAdminPorId(id);
         }
 
-        public async Task<Pelicula?> ObtenerSiguiente(int peliculaIdActual)
+        public Task<MiniReproductorDto?> ObtenerParaMiniReproductor(int id)
         {
-            return await _peliculaRepository.ObtenerSiguiente(peliculaIdActual);
+            return _peliculaRepository.ObtenerParaMiniReproductor(id);
         }
 
-        public async Task Agregar(
-            Pelicula pelicula,
-            List<int> generosSeleccionados)
+        public Task<int?> ObtenerAnterior(int peliculaIdActual)
         {
-            await _peliculaRepository.Agregar(
-                pelicula,
-                generosSeleccionados);
+            return _peliculaRepository.ObtenerAnterior(peliculaIdActual);
         }
 
-        public async Task Editar(
-            Pelicula pelicula,
-            List<int> generosSeleccionados)
+        public Task<int?> ObtenerSiguiente(int peliculaIdActual)
         {
-            await _peliculaRepository.Editar(
-                pelicula,
-                generosSeleccionados);
+            return _peliculaRepository.ObtenerSiguiente(peliculaIdActual);
         }
 
-        public async Task Eliminar(int id)
+        public async Task<Resultado> Agregar(PeliculaFormDto dto)
         {
+            Resultado validacion = await Validar(dto);
+
+            if (!validacion.Exito)
+            {
+                return validacion;
+            }
+
+            await _peliculaRepository.Agregar(dto);
+
+            return Resultado.Ok("Película agregada correctamente.");
+        }
+
+        public async Task<Resultado> Editar(PeliculaFormDto dto)
+        {
+            PeliculaFormDto? existente = await _peliculaRepository.ObtenerParaEditar(dto.PeliculaId);
+
+            if (existente is null)
+            {
+                return Resultado.Fallo("La película no existe.");
+            }
+
+            Resultado validacion = await Validar(dto);
+
+            if (!validacion.Exito)
+            {
+                return validacion;
+            }
+
+            await _peliculaRepository.Editar(dto);
+
+            return Resultado.Ok("Película actualizada correctamente.");
+        }
+
+        public async Task<Resultado> Eliminar(int id)
+        {
+            PeliculaAdminDto? pelicula = await _peliculaRepository.ObtenerAdminPorId(id);
+
+            if (pelicula is null)
+            {
+                return Resultado.Fallo("La película no existe.");
+            }
+
             await _peliculaRepository.Eliminar(id);
+
+            return Resultado.Ok("Película eliminada correctamente.");
+        }
+
+        private async Task<Resultado> Validar(PeliculaFormDto dto)
+        {
+            if (dto.Anio < AnioMinimo || dto.Anio > DateTime.Today.Year + 5)
+            {
+                return Resultado.Fallo($"El año debe estar entre {AnioMinimo} y {DateTime.Today.Year + 5}.");
+            }
+
+            if (dto.DuracionMinutos < 1 || dto.DuracionMinutos > 600)
+            {
+                return Resultado.Fallo("La duración debe estar entre 1 y 600 minutos.");
+            }
+
+            if (dto.Calificacion < 0 || dto.Calificacion > 10)
+            {
+                return Resultado.Fallo("La calificación debe estar entre 0 y 10.");
+            }
+
+            if (!await _directorRepository.Existe(dto.DirectorId))
+            {
+                return Resultado.Fallo("El director seleccionado no existe.");
+            }
+
+            if (dto.GenerosSeleccionados.Count == 0)
+            {
+                return Resultado.Fallo("Debe seleccionar al menos un género.");
+            }
+
+            return Resultado.Ok();
         }
     }
 }

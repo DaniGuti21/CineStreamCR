@@ -1,11 +1,16 @@
-﻿namespace CineStreamCR.DAL.Models
+using System.ComponentModel.DataAnnotations;
+
+namespace CineStreamCR.DAL.Models
 {
     public class WatchList
     {
         public int WatchListId { get; set; }
 
+        [Required]
+        [MaxLength(100)]
         public string Nombre { get; set; } = "";
 
+        [MaxLength(500)]
         public string Descripcion { get; set; } = "";
 
         public int UsuarioId { get; set; }

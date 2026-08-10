@@ -44,12 +44,7 @@
                 Ingresa con tu usuario o correo.
             </p>
 
-            @if (ViewBag.Error != null)
-            {
-                <div class="mensaje-error">
-                    @ViewBag.Error
-                </div>
-            }
+            <div asp-validation-summary="All" class="mensaje-error"></div>
 
             <form asp-controller="Login"
                   asp-action="Index"

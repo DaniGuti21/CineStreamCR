@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineStreamCR.DAL.Repositories
 {
-    public class UsuarioRepository
+    public class UsuarioRepository : IUsuarioRepository
     {
         private readonly AppDbContext _context;
 

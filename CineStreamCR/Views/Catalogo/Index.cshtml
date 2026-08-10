@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Dtos.ResultadoPaginado<CineStreamCR.DAL.Models.Pelicula>
+﻿@model CineStreamCR.DAL.Dtos.ResultadoPaginado<CineStreamCR.DAL.Dtos.PeliculaTarjetaDto>
 
 @{
     ViewData["Title"] = "Catálogo";
@@ -29,12 +29,12 @@
         </option>
 
         @foreach (var genero in
-            (List<CineStreamCR.DAL.Models.Genero>)ViewBag.Generos)
+            (List<CineStreamCR.DAL.Dtos.ComboDto>)ViewBag.Generos)
         {
-            <option value="@genero.GeneroId"
-                    selected="@(ViewBag.GeneroActual == genero.GeneroId)">
+            <option value="@genero.Id"
+                    selected="@(ViewBag.GeneroActual == genero.Id)">
 
-                @genero.Nombre
+                @genero.Texto
 
             </option>
         }

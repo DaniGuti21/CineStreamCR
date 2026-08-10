@@ -1,23 +1,24 @@
-﻿using CineStreamCR.BLL.Services;
+using CineStreamCR.BLL.Services;
 using CineStreamCR.DAL.Dtos;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.Filters;
 using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
 namespace CineStreamCR.Controllers
 {
+    [SesionRequerida]
     public class CatalogoController : Controller
     {
-        private readonly PeliculaService _peliculaService;
-        private readonly GeneroService _generoService;
+        private readonly IPeliculaService _peliculaService;
+        private readonly IGeneroService _generoService;
         private readonly IWatchListService _watchListService;
         private readonly ICalificacionService _calificacionService;
         private readonly CatalogoOptions _opciones;
 
         public CatalogoController(
-            PeliculaService peliculaService,
-            GeneroService generoService,
+            IPeliculaService peliculaService,
+            IGeneroService generoService,
             IWatchListService watchListService,
             ICalificacionService calificacionService,
             IOptions<CatalogoOptions> opciones)
@@ -29,6 +30,9 @@ namespace CineStreamCR.Controllers
             _opciones = opciones.Value;
         }
 
+        private int UsuarioId =>
+            HttpContext.Session.GetInt32(SesionClaves.UsuarioId)!.Value;
+
         public async Task<IActionResult> Index(
             string? texto,
             int? generoId,
@@ -36,12 +40,7 @@ namespace CineStreamCR.Controllers
             string? orden,
             int pagina = 1)
         {
-            if (HttpContext.Session.GetInt32("UsuarioId") == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
-
-            ResultadoPaginado<Pelicula> peliculas =
+            ResultadoPaginado<PeliculaTarjetaDto> peliculas =
                 await _peliculaService.ObtenerPeliculasFiltradas(
                     texto,
                     generoId,
@@ -50,66 +49,42 @@ namespace CineStreamCR.Controllers
                     pagina,
                     _opciones.TamanoPagina);
 
-            ViewBag.Generos =
-                await _generoService.ObtenerGeneros();
-
-            ViewBag.Anios =
-                await _peliculaService.ObtenerAniosDisponibles();
+            ViewBag.Generos = await _generoService.ObtenerParaCombo();
+            ViewBag.Anios = await _peliculaService.ObtenerAniosDisponibles();
 
             ViewBag.TextoActual = texto;
             ViewBag.GeneroActual = generoId;
             ViewBag.AnioActual = anio;
             ViewBag.OrdenActual = orden;
 
-            // Buscador en tiempo real
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
             {
-                return PartialView(
-                    "_ResultadosPeliculas",
-                    peliculas);
+                return PartialView("_ResultadosPeliculas", peliculas);
             }
 
             return View(peliculas);
         }
 
-        // Detalle
-
         public async Task<IActionResult> Detalle(int id)
         {
-            if (HttpContext.Session.GetInt32("UsuarioId") == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
+            PeliculaDetalleDto? pelicula = await _peliculaService.ObtenerDetalle(id);
 
-            Pelicula? pelicula =
-                await _peliculaService.ObtenerPorId(id);
-
-            if (pelicula == null)
+            if (pelicula is null)
             {
                 return NotFound();
             }
 
-            int usuarioId =
-                HttpContext.Session.GetInt32("UsuarioId")!.Value;
+            CatalogoDetalleViewModel modelo = new CatalogoDetalleViewModel
+            {
+                Pelicula = pelicula,
+                WatchLists = await _watchListService.ObtenerParaCombo(UsuarioId),
+                WatchListIdsConPelicula = await _watchListService
+                    .ObtenerWatchListIdsConPelicula(UsuarioId, id),
+                Calificaciones = await _calificacionService.ObtenerPorPelicula(id),
+                Promedio = await _calificacionService.ObtenerPromedio(id)
+            };
 
-            // WatchLists user
-            ViewBag.WatchLists =
-                await _watchListService.ObtenerPorUsuario(usuarioId);
-
-            // WatchLists peli existente
-            ViewBag.WatchListIds =
-                await _watchListService
-                    .ObtenerWatchListIdsConPelicula(
-                        usuarioId,
-                        pelicula.PeliculaId);
-
-            // Calificaciones y reseñas
-            ViewBag.Calificaciones =
-                await _calificacionService
-                    .ObtenerPorPelicula(
-                        pelicula.PeliculaId);
-
-            return View(pelicula);
+            return View(modelo);
         }
     }
 }

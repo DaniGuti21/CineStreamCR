@@ -1,167 +1,122 @@
-﻿using CineStreamCR.BLL.Services;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.Extensions;
+using CineStreamCR.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
 {
+    [SesionRequerida]
     public class ActorController : Controller
     {
-        private readonly ActorService _actorService;
+        private readonly IActorService _actorService;
 
-        public ActorController(ActorService actorService)
+        public ActorController(IActorService actorService)
         {
             _actorService = actorService;
         }
 
-        private bool EsAdministrador()
-        {
-            return HttpContext.Session.GetString("UsuarioRol")
-                == "Administrador";
-        }
-
+        [SoloAdministrador]
         public async Task<IActionResult> Index()
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
-            List<Actor> actores =
-                await _actorService.ObtenerActores();
-
-            return View(actores);
+            return View(await _actorService.ObtenerActores());
         }
 
         [HttpGet]
+        [SoloAdministrador]
         public IActionResult Crear()
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
-            return View();
+            return View(new ActorDto());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Actor actor)
+        [SoloAdministrador]
+        public async Task<IActionResult> Crear(ActorDto modelo)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(actor);
+                return View(modelo);
             }
 
-            await _actorService.Agregar(actor);
+            Resultado resultado = await _actorService.Agregar(modelo);
 
-            TempData.ToastExito("Actor agregado correctamente.");
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
+        [SoloAdministrador]
         public async Task<IActionResult> Editar(int id)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
+            ActorDto? actor = await _actorService.ObtenerPorId(id);
 
-            Actor? actor =
-                await _actorService.ObtenerPorId(id);
-
-            if (actor == null)
-            {
-                return NotFound();
-            }
-
-            return View(actor);
+            return actor is null ? NotFound() : View(actor);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(Actor actor)
+        [SoloAdministrador]
+        public async Task<IActionResult> Editar(ActorDto modelo)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(actor);
+                return View(modelo);
             }
 
-            await _actorService.Editar(actor);
+            Resultado resultado = await _actorService.Editar(modelo);
 
-            TempData.ToastExito("Actor actualizado correctamente.");
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
+        [SoloAdministrador]
         public async Task<IActionResult> Eliminar(int id)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
+            ActorDto? actor = await _actorService.ObtenerPorId(id);
 
-            Actor? actor =
-                await _actorService.ObtenerPorId(id);
-
-            if (actor == null)
-            {
-                return NotFound();
-            }
-
-            return View(actor);
+            return actor is null ? NotFound() : View(actor);
         }
 
         [HttpPost]
         [ActionName("Eliminar")]
+        [SoloAdministrador]
         public async Task<IActionResult> EliminarConfirmado(int id)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
+            Resultado resultado = await _actorService.Eliminar(id);
 
-            bool eliminado =
-                await _actorService.Eliminar(id);
-
-            if (!eliminado)
+            if (resultado.Exito)
             {
-                TempData.ToastError("No se puede eliminar el actor porque está asociado a una película.");
+                TempData.ToastExito(resultado.Mensaje);
             }
             else
             {
-                TempData.ToastExito("Actor eliminado correctamente.");
+                TempData.ToastError(resultado.Mensaje);
             }
 
             return RedirectToAction(nameof(Index));
         }
+
         [HttpGet]
         public async Task<IActionResult> Perfil(int id)
         {
-            if (HttpContext.Session.GetInt32("UsuarioId") == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
+            ActorPerfilDto? actor = await _actorService.ObtenerPerfil(id);
 
-            Actor? actor =
-                await _actorService.ObtenerPorId(id);
-
-            if (actor == null)
-            {
-                return NotFound();
-            }
-
-            return View(actor);
+            return actor is null ? NotFound() : View(actor);
         }
     }
 }

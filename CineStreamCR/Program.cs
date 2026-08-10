@@ -1,12 +1,18 @@
 using CineStreamCR.BLL.Services;
 using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Models;
 using CineStreamCR.DAL.Repositories;
 using CineStreamCR.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(opciones =>
+{
+    opciones.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
 
 builder.Services.Configure<CatalogoOptions>(
     builder.Configuration.GetSection(CatalogoOptions.Seccion));
@@ -15,21 +21,21 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Repositorios
-builder.Services.AddScoped<UsuarioRepository>();
-builder.Services.AddScoped<PeliculaRepository>();
-builder.Services.AddScoped<DirectorRepository>();
-builder.Services.AddScoped<ActorRepository>();
-builder.Services.AddScoped<GeneroRepository>();
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IPeliculaRepository, PeliculaRepository>();
+builder.Services.AddScoped<IDirectorRepository, DirectorRepository>();
+builder.Services.AddScoped<IActorRepository, ActorRepository>();
+builder.Services.AddScoped<IGeneroRepository, GeneroRepository>();
 builder.Services.AddScoped<IWatchListRepository, WatchListRepository>();
 builder.Services.AddScoped<ICalificacionRepository, CalificacionRepository>();
 
-// Servicios
-builder.Services.AddScoped<UsuarioService>();
-builder.Services.AddScoped<PeliculaService>();
-builder.Services.AddScoped<DirectorService>();
-builder.Services.AddScoped<ActorService>();
-builder.Services.AddScoped<GeneroService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<IPeliculaService, PeliculaService>();
+builder.Services.AddScoped<IDirectorService, DirectorService>();
+builder.Services.AddScoped<IActorService, ActorService>();
+builder.Services.AddScoped<IGeneroService, GeneroService>();
 builder.Services.AddScoped<IWatchListService, WatchListService>();
 builder.Services.AddScoped<ICalificacionService, CalificacionService>();
 
@@ -39,7 +45,7 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Login/Index");
+    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 

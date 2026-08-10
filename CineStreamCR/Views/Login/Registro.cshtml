@@ -44,12 +44,7 @@
                 Complete los datos para registrarse.
             </p>
 
-            @if (ViewBag.Error != null)
-            {
-                <div class="mensaje-error">
-                    @ViewBag.Error
-                </div>
-            }
+            <div asp-validation-summary="All" class="mensaje-error"></div>
 
             <form asp-controller="Login"
                   asp-action="Registro"
@@ -99,6 +94,18 @@
                            placeholder="Digite una contraseña" />
 
                     <span asp-validation-for="Contrasena"></span>
+                </div>
+
+                <div class="campo-login">
+                    <label asp-for="ConfirmarContrasena">
+                        Confirmar contraseña
+                    </label>
+
+                    <input asp-for="ConfirmarContrasena"
+                           type="password"
+                           placeholder="Repita la contraseña" />
+
+                    <span asp-validation-for="ConfirmarContrasena"></span>
                 </div>
 
                 <button type="submit"

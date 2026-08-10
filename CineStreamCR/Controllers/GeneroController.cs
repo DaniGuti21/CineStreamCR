@@ -1,65 +1,50 @@
-﻿using CineStreamCR.BLL.Services;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.Extensions;
+using CineStreamCR.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
 {
+    [SoloAdministrador]
     public class GeneroController : Controller
     {
-        private readonly GeneroService _generoService;
+        private readonly IGeneroService _generoService;
 
-        public GeneroController(GeneroService generoService)
+        public GeneroController(IGeneroService generoService)
         {
             _generoService = generoService;
         }
 
-        private bool EsAdministrador()
-        {
-            return HttpContext.Session.GetString("UsuarioRol")
-                == "Administrador";
-        }
-
         public async Task<IActionResult> Index()
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
-            List<Genero> generos =
-                await _generoService.ObtenerGeneros();
-
-            return View(generos);
+            return View(await _generoService.ObtenerGeneros());
         }
 
         [HttpGet]
         public IActionResult Crear()
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
-            return View();
+            return View(new GeneroDto());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Genero genero)
+        public async Task<IActionResult> Crear(GeneroDto modelo)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(genero);
+                return View(modelo);
             }
 
-            await _generoService.Agregar(genero);
+            Resultado resultado = await _generoService.Agregar(modelo);
 
-            TempData.ToastExito("Género agregado correctamente.");
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
@@ -67,38 +52,28 @@ namespace CineStreamCR.Controllers
         [HttpGet]
         public async Task<IActionResult> Editar(int id)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
+            GeneroDto? genero = await _generoService.ObtenerPorId(id);
 
-            Genero? genero =
-                await _generoService.ObtenerPorId(id);
-
-            if (genero == null)
-            {
-                return NotFound();
-            }
-
-            return View(genero);
+            return genero is null ? NotFound() : View(genero);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(Genero genero)
+        public async Task<IActionResult> Editar(GeneroDto modelo)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(genero);
+                return View(modelo);
             }
 
-            await _generoService.Editar(genero);
+            Resultado resultado = await _generoService.Editar(modelo);
 
-            TempData.ToastExito("Género actualizado correctamente.");
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
@@ -106,41 +81,24 @@ namespace CineStreamCR.Controllers
         [HttpGet]
         public async Task<IActionResult> Eliminar(int id)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
+            GeneroDto? genero = await _generoService.ObtenerPorId(id);
 
-            Genero? genero =
-                await _generoService.ObtenerPorId(id);
-
-            if (genero == null)
-            {
-                return NotFound();
-            }
-
-            return View(genero);
+            return genero is null ? NotFound() : View(genero);
         }
 
         [HttpPost]
         [ActionName("Eliminar")]
         public async Task<IActionResult> EliminarConfirmado(int id)
         {
-            if (!EsAdministrador())
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
+            Resultado resultado = await _generoService.Eliminar(id);
 
-            bool eliminado =
-                await _generoService.Eliminar(id);
-
-            if (!eliminado)
+            if (resultado.Exito)
             {
-                TempData.ToastError("No se puede eliminar el género porque está asociado a una película.");
+                TempData.ToastExito(resultado.Mensaje);
             }
             else
             {
-                TempData.ToastExito("Género eliminado correctamente.");
+                TempData.ToastError(resultado.Mensaje);
             }
 
             return RedirectToAction(nameof(Index));

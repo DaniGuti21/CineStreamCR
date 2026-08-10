@@ -1,53 +1,49 @@
-﻿using CineStreamCR.BLL.Services;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
+using CineStreamCR.Filters;
 using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
 {
+    [SesionRequerida]
     public class ReproductorController : Controller
     {
-        private readonly PeliculaService _peliculaService;
+        private readonly IPeliculaService _peliculaService;
 
-        public ReproductorController(PeliculaService peliculaService)
+        public ReproductorController(IPeliculaService peliculaService)
         {
             _peliculaService = peliculaService;
         }
 
         public async Task<IActionResult> Ver(int id)
         {
-            if (HttpContext.Session.GetInt32("UsuarioId") == null)
-                return RedirectToAction("Index", "Login");
+            PeliculaDetalleDto? pelicula = await _peliculaService.ObtenerDetalle(id);
 
-            var pelicula = await _peliculaService.ObtenerPorId(id);
-            if (pelicula == null)
+            if (pelicula is null)
+            {
                 return NotFound();
+            }
 
-            var anterior = await _peliculaService.ObtenerAnterior(id);
-            var siguiente = await _peliculaService.ObtenerSiguiente(id);
-
-            var vm = new ReproductorViewModel
+            ReproductorViewModel modelo = new ReproductorViewModel
             {
                 Pelicula = pelicula,
-                PeliculaAnteriorId = anterior?.PeliculaId,
-                PeliculaSiguienteId = siguiente?.PeliculaId
+                PeliculaAnteriorId = await _peliculaService.ObtenerAnterior(id),
+                PeliculaSiguienteId = await _peliculaService.ObtenerSiguiente(id)
             };
 
-            return View(vm);
+            return View(modelo);
         }
 
         [HttpGet]
         public async Task<IActionResult> Mini(int id)
         {
-            if (HttpContext.Session.GetInt32("UsuarioId") == null)
-                return Unauthorized();
+            MiniReproductorDto? pelicula = await _peliculaService.ObtenerParaMiniReproductor(id);
 
-            var pelicula = await _peliculaService.ObtenerParaMiniReproductor(id);
-
-            if (pelicula == null)
+            if (pelicula is null || string.IsNullOrWhiteSpace(pelicula.VideoUrl))
+            {
                 return NotFound();
-
-            if (string.IsNullOrWhiteSpace(pelicula.VideoUrl))
-                return NotFound();
+            }
 
             return PartialView("_MiniReproductor", pelicula);
         }

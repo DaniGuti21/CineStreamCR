@@ -1,121 +1,122 @@
-﻿using CineStreamCR.BLL.Services;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.Extensions;
+using CineStreamCR.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineStreamCR.Controllers
 {
+    [SesionRequerida]
     public class DirectorController : Controller
     {
-        private readonly DirectorService _directorService;
+        private readonly IDirectorService _directorService;
 
-        public DirectorController(DirectorService directorService)
+        public DirectorController(IDirectorService directorService)
         {
             _directorService = directorService;
         }
 
+        [SoloAdministrador]
         public async Task<IActionResult> Index()
         {
-            var directores = await _directorService.ObtenerDirectores();
-
-            return View(directores);
+            return View(await _directorService.ObtenerDirectores());
         }
 
         [HttpGet]
+        [SoloAdministrador]
         public IActionResult Crear()
         {
-            return View();
+            return View(new DirectorDto());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Director director)
+        [SoloAdministrador]
+        public async Task<IActionResult> Crear(DirectorDto modelo)
         {
             if (!ModelState.IsValid)
             {
-                return View(director);
+                return View(modelo);
             }
 
-            await _directorService.Agregar(director);
+            Resultado resultado = await _directorService.Agregar(modelo);
 
-            TempData.ToastExito("Director agregado correctamente.");
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
+        [SoloAdministrador]
         public async Task<IActionResult> Editar(int id)
         {
-            var director = await _directorService.ObtenerPorId(id);
+            DirectorDto? director = await _directorService.ObtenerPorId(id);
 
-            if (director == null)
-            {
-                return NotFound();
-            }
-
-            return View(director);
+            return director is null ? NotFound() : View(director);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(Director director)
+        [SoloAdministrador]
+        public async Task<IActionResult> Editar(DirectorDto modelo)
         {
             if (!ModelState.IsValid)
             {
-                return View(director);
+                return View(modelo);
             }
 
-            await _directorService.Editar(director);
+            Resultado resultado = await _directorService.Editar(modelo);
 
-            TempData.ToastExito("Director actualizado correctamente.");
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return View(modelo);
+            }
+
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
+        [SoloAdministrador]
         public async Task<IActionResult> Eliminar(int id)
         {
-            var director = await _directorService.ObtenerPorId(id);
+            DirectorDto? director = await _directorService.ObtenerPorId(id);
 
-            if (director == null)
-            {
-                return NotFound();
-            }
-
-            return View(director);
+            return director is null ? NotFound() : View(director);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Eliminar(int id, IFormCollection form)
+        [ActionName("Eliminar")]
+        [SoloAdministrador]
+        public async Task<IActionResult> EliminarConfirmado(int id)
         {
-            bool eliminado = await _directorService.Eliminar(id);
+            Resultado resultado = await _directorService.Eliminar(id);
 
-            if (!eliminado)
+            if (resultado.Exito)
             {
-                TempData.ToastError("No se puede eliminar el director porque tiene películas asociadas.");
+                TempData.ToastExito(resultado.Mensaje);
             }
             else
             {
-                TempData.ToastExito("Director eliminado correctamente.");
+                TempData.ToastError(resultado.Mensaje);
             }
 
             return RedirectToAction(nameof(Index));
         }
+
         [HttpGet]
         public async Task<IActionResult> Perfil(int id)
         {
-            if (HttpContext.Session.GetInt32("UsuarioId") == null)
-            {
-                return RedirectToAction("Index", "Login");
-            }
+            DirectorPerfilDto? director = await _directorService.ObtenerPerfil(id);
 
-            Director? director =
-                await _directorService.ObtenerPorId(id);
-
-            if (director == null)
-            {
-                return NotFound();
-            }
-
-            return View(director);
+            return director is null ? NotFound() : View(director);
         }
     }
 }

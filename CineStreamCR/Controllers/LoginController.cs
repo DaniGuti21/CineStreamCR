@@ -1,5 +1,6 @@
-﻿using CineStreamCR.BLL.Services;
-using CineStreamCR.DAL.Models;
+using CineStreamCR.BLL.Results;
+using CineStreamCR.BLL.Services;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.Extensions;
 using CineStreamCR.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -8,9 +9,9 @@ namespace CineStreamCR.Controllers
 {
     public class LoginController : Controller
     {
-        private readonly UsuarioService _usuarioService;
+        private readonly IUsuarioService _usuarioService;
 
-        public LoginController(UsuarioService usuarioService)
+        public LoginController(IUsuarioService usuarioService)
         {
             _usuarioService = usuarioService;
         }
@@ -18,7 +19,7 @@ namespace CineStreamCR.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            return View(new LoginViewModel());
         }
 
         [HttpPost]
@@ -29,27 +30,20 @@ namespace CineStreamCR.Controllers
                 return View(modelo);
             }
 
-            var usuario = await _usuarioService.IniciarSesion(
-                modelo.UsuarioCorreo,
-                modelo.Contrasena);
+            Resultado<UsuarioSesionDto> resultado =
+                await _usuarioService.IniciarSesion(
+                    modelo.UsuarioCorreo,
+                    modelo.Contrasena);
 
-            if (usuario == null)
+            if (!resultado.Exito || resultado.Valor is null)
             {
-                ViewBag.Error = "Usuario o contraseña incorrectos.";
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
                 return View(modelo);
             }
 
-            HttpContext.Session.SetInt32(
-                "UsuarioId",
-                usuario.UsuarioId);
-
-            HttpContext.Session.SetString(
-                "UsuarioNombre",
-                usuario.Nombre);
-
-            HttpContext.Session.SetString(
-                "UsuarioRol",
-                usuario.Rol);
+            HttpContext.Session.SetInt32(SesionClaves.UsuarioId, resultado.Valor.UsuarioId);
+            HttpContext.Session.SetString(SesionClaves.UsuarioNombre, resultado.Valor.Nombre);
+            HttpContext.Session.SetString(SesionClaves.UsuarioRol, resultado.Valor.Rol);
 
             return RedirectToAction("Index", "Catalogo");
         }
@@ -57,7 +51,7 @@ namespace CineStreamCR.Controllers
         [HttpGet]
         public IActionResult Registro()
         {
-            return View();
+            return View(new RegistroViewModel());
         }
 
         [HttpPost]
@@ -68,29 +62,24 @@ namespace CineStreamCR.Controllers
                 return View(modelo);
             }
 
-            var usuario = new Usuario
-            {
-                Nombre = modelo.Nombre,
-                UsuarioNombre = modelo.UsuarioNombre,
-                Correo = modelo.Correo,
-                Contrasena = modelo.Contrasena,
-                Rol = "Cliente"
-            };
+            Resultado resultado = await _usuarioService.RegistrarUsuario(
+                modelo.Nombre,
+                modelo.UsuarioNombre,
+                modelo.Correo,
+                modelo.Contrasena);
 
-            string resultado =
-                await _usuarioService.RegistrarUsuario(usuario);
-
-            if (resultado != "Usuario registrado correctamente.")
+            if (!resultado.Exito)
             {
-                ViewBag.Error = resultado;
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
                 return View(modelo);
             }
 
-            TempData.ToastExito(resultado);
+            TempData.ToastExito(resultado.Mensaje);
 
             return RedirectToAction("Index");
         }
 
+        [HttpPost]
         public IActionResult CerrarSesion()
         {
             HttpContext.Session.Clear();

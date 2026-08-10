@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.Genero
+﻿@model CineStreamCR.DAL.Dtos.GeneroDto
 
 @{
     ViewData["Title"] = "Editar género";
@@ -11,6 +11,9 @@
     <form asp-action="Editar"
           method="post"
           class="formulario-pelicula">
+
+        <div asp-validation-summary="All" class="mensaje-error"></div>
+
 
         <input asp-for="GeneroId"
                type="hidden" />

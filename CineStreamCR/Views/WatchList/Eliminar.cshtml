@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.WatchList
+﻿@model CineStreamCR.DAL.Dtos.WatchListDto
 @{
     ViewData["Title"] = "Eliminar WatchList";
 }
@@ -10,7 +10,7 @@
     <dd class="col-sm-10">@Model.Nombre</dd>
 
     <dt class="col-sm-2">Películas</dt>
-    <dd class="col-sm-10">@Model.WatchListPeliculas.Count</dd>
+    <dd class="col-sm-10">@Model.CantidadPeliculas</dd>
 </dl>
 
 <form asp-action="Eliminar" method="post">

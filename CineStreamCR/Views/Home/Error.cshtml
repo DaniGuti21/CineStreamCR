@@ -1,0 +1,27 @@
+@model CineStreamCR.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Ocurrió un error";
+}
+
+<div class="contenedor-admin">
+
+    <h1>Ocurrió un error</h1>
+
+    <p>
+        No pudimos completar la operación. Intente de nuevo en unos momentos.
+    </p>
+
+    @if (Model.MostrarRequestId)
+    {
+        <p>
+            <strong>Código de referencia:</strong>
+            <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a asp-controller="Catalogo" asp-action="Index" class="boton-admin">
+        Volver al catálogo
+    </a>
+
+</div>

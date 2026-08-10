@@ -1,16 +1,11 @@
-﻿using CineStreamCR.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using CineStreamCR.DAL.Dtos;
 
 namespace CineStreamCR.DAL.Repositories
 {
     public interface ICalificacionRepository
     {
-        Task<List<Calificacion>> ObtenerPorPelicula(int peliculaId);
-        Task<Calificacion?> ObtenerPorUsuarioYPelicula(int usuarioId, int peliculaId);
-        Task Agregar(Calificacion calificacion);
-        Task<bool> Editar(Calificacion calificacion);
+        Task<List<CalificacionDto>> ObtenerPorPelicula(int peliculaId);
         Task<double> ObtenerPromedio(int peliculaId);
+        Task GuardarCalificacion(int usuarioId, int peliculaId, int puntuacion, string resena);
     }
 }

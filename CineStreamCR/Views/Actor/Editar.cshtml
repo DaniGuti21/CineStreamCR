@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.DAL.Models.Actor
+﻿@model CineStreamCR.DAL.Dtos.ActorDto
 
 @{
     ViewData["Title"] = "Editar actor";
@@ -11,6 +11,9 @@
     <form asp-action="Editar"
           method="post"
           class="formulario-pelicula">
+
+        <div asp-validation-summary="All" class="mensaje-error"></div>
+
 
         <input asp-for="ActorId"
                type="hidden" />

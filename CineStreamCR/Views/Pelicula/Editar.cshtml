@@ -1,4 +1,4 @@
-﻿@model CineStreamCR.Models.PeliculaViewModel
+﻿@model CineStreamCR.DAL.Dtos.PeliculaFormDto
 
 @{
     ViewData["Title"] = "Editar película";
@@ -57,7 +57,7 @@
                 <label>Director</label>
 
                 <select asp-for="DirectorId"
-                        asp-items="ViewBag.Directores">
+                        asp-items="@(new SelectList((List<CineStreamCR.DAL.Dtos.ComboDto>)ViewBag.Directores, "Id", "Texto"))">
                 </select>
 
             </div>
@@ -68,16 +68,16 @@
 
             <label>Géneros</label>
 
-            @foreach (var genero in ViewBag.Generos)
+            @foreach (var genero in (List<CineStreamCR.DAL.Dtos.ComboDto>)ViewBag.Generos)
             {
                 <div>
 
                     <input type="checkbox"
                            name="GenerosSeleccionados"
-                           value="@genero.GeneroId"
-                    @(Model.GenerosSeleccionados.Contains(genero.GeneroId) ? "checked" : "") />
+                           value="@genero.Id"
+                    @(Model.GenerosSeleccionados.Contains(genero.Id) ? "checked" : "") />
 
-                    @genero.Nombre
+                    @genero.Texto
 
                 </div>
             }
