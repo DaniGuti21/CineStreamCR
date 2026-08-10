@@ -115,16 +115,48 @@ namespace CineStreamCR.Controllers
         }
 
         // Endpoint reutilizable: agregar una película a una WatchList específica (usado desde el catálogo/detalle de película)
+      
         [HttpPost]
-        public async Task<IActionResult> AgregarPelicula(int watchListId, int peliculaId, string returnUrl)
+        public async Task<IActionResult> AgregarPelicula(
+            int watchListId,
+            int peliculaId,
+            string? returnUrl)
         {
             var usuarioId = ObtenerUsuarioId();
+
             if (usuarioId == null)
+            {
                 return RedirectToAction("Index", "Login");
+            }
 
-            await _watchListService.AgregarPelicula(watchListId, peliculaId);
+            // Buscar la WatchList
+            var watchList =
+                await _watchListService.ObtenerPorId(watchListId);
 
-            return Redirect(returnUrl);
+            // Verificar que exista y pertenezca al usuario
+            if (watchList == null ||
+                watchList.UsuarioId != usuarioId.Value)
+            {
+                return Forbid();
+            }
+
+            // Agregar la película
+            await _watchListService.AgregarPelicula(
+                watchListId,
+                peliculaId);
+
+            // Regresar al lugar desde donde se hizo la acción
+            if (!string.IsNullOrEmpty(returnUrl) &&
+                Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+
+            // Si no hay returnUrl válido, regresar al detalle
+            return RedirectToAction(
+                "Detalle",
+                "Catalogo",
+                new { id = peliculaId });
         }
     }
 }

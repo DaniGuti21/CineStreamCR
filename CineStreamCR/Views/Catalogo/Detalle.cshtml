@@ -1,0 +1,286 @@
+﻿@using CineStreamCR.DAL.Models
+@model Pelicula
+
+@{
+    ViewData["Title"] = Model.Titulo;
+
+    var watchLists =
+        (List<WatchList>)ViewBag.WatchLists;
+
+    var watchListIds =
+        (List<int>)ViewBag.WatchListIds;
+
+    var calificaciones =
+        (List<Calificacion>)ViewBag.Calificaciones;
+}
+
+<div class="contenedor-detalle-pelicula">
+
+    <a asp-controller="Catalogo"
+       asp-action="Index"
+       class="enlace-volver">
+        ← Volver al catálogo
+    </a>
+
+    <section class="detalle-pelicula">
+
+        <!-- POSTER -->
+        <div class="detalle-poster">
+
+            @if (!string.IsNullOrWhiteSpace(Model.PosterUrl))
+            {
+                <img src="@Model.PosterUrl"
+                     alt="Poster de @Model.Titulo" />
+            }
+            else
+            {
+                <div class="poster-placeholder">
+                    @Model.Titulo
+                </div>
+            }
+
+        </div>
+
+        <!-- INFORMACIÓN -->
+        <div class="detalle-informacion">
+
+            <h1>@Model.Titulo</h1>
+
+            <p class="detalle-sinopsis">
+                @Model.Sinopsis
+            </p>
+
+            <div class="detalle-datos">
+
+                <span>
+                    <strong>Año:</strong>
+                    @Model.Anio
+                </span>
+
+                <span>
+                    <strong>Duración:</strong>
+                    @Model.DuracionMinutos minutos
+                </span>
+
+                <span>
+                    <strong>Calificación:</strong>
+                    @Model.Calificacion
+                </span>
+
+            </div>
+
+            <!-- DIRECTOR -->
+
+            <p>
+                <strong>Director:</strong>
+
+                @if (Model.Director != null)
+                {
+                    <a asp-controller="Director"
+                       asp-action="Perfil"
+                       asp-route-id="@Model.Director.DirectorId"
+                       class="enlace-persona">
+
+                        @Model.Director.Nombre
+
+                    </a>
+                }
+                else
+                {
+                    <span>No disponible</span>
+                }
+
+            </p>
+
+            <!-- GÉNEROS -->
+
+            <div class="detalle-generos">
+
+                <strong>Géneros:</strong>
+
+                @if (Model.PeliculaGeneros.Any())
+                {
+                    @foreach (var pg in Model.PeliculaGeneros)
+                    {
+                        <span class="etiqueta-genero">
+                            @pg.Genero?.Nombre
+                        </span>
+                    }
+                }
+                else
+                {
+                    <span>No registrados</span>
+                }
+
+            </div>
+
+            <!-- ACTORES -->
+
+            <div class="detalle-actores">
+
+                <strong>Actores:</strong>
+
+                @if (Model.ActorPeliculas.Any())
+                {
+                    <div class="lista-actores-detalle">
+
+                        @foreach (var ap in Model.ActorPeliculas)
+                        {
+                            if (ap.Actor != null)
+                            {
+                                <a asp-controller="Actor"
+                                   asp-action="Perfil"
+                                   asp-route-id="@ap.Actor.ActorId"
+                                   class="actor-detalle">
+
+                                    @ap.Actor.Nombre
+
+                                    @if (!string.IsNullOrWhiteSpace(ap.Personaje))
+                                    {
+                                        <small>
+                                            como @ap.Personaje
+                                        </small>
+                                    }
+
+                                </a>
+                            }
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <span>No registrados</span>
+                }
+
+            </div>
+
+            <!-- ACCIONES -->
+
+            <div class="acciones-detalle">
+
+                <!-- REPRODUCTOR -->
+
+                <a asp-controller="Reproductor"
+                   asp-action="Ver"
+                   asp-route-id="@Model.PeliculaId"
+                   class="boton-reproducir">
+
+                    ▶ Reproducir película
+
+                </a>
+
+                <!-- WATCHLIST -->
+
+                <div class="watchlist-detalle">
+
+                    @if (watchLists.Any(
+                        w => !watchListIds.Contains(w.WatchListId)))
+                    {
+                        <form asp-controller="WatchList"
+                              asp-action="AgregarPelicula"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="peliculaId"
+                                   value="@Model.PeliculaId" />
+
+                            <input type="hidden"
+                                   name="returnUrl"
+                                   value="@Context.Request.Path@Context.Request.QueryString" />
+
+                            <label for="watchListId">
+                                Agregar a WatchList:
+                            </label>
+
+                            <select id="watchListId"
+                                    name="watchListId"
+                                    required>
+
+                                @foreach (var lista in watchLists)
+                                {
+                                    if (watchListIds.Contains(
+                                        lista.WatchListId))
+                                    {
+                                        <option value="@lista.WatchListId"
+                                                disabled>
+
+                                            ✓ @lista.Nombre
+                                            (ya agregada)
+
+                                        </option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@lista.WatchListId">
+
+                                            @lista.Nombre
+
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                            <button type="submit"
+                                    class="boton-watchlist">
+
+                                + Agregar
+
+                            </button>
+
+                        </form>
+                    }
+                    else if (!watchLists.Any())
+                    {
+                        <p>
+                            No tienes WatchLists creadas.
+                        </p>
+
+                        <a asp-controller="WatchList"
+                           asp-action="Crear"
+                           class="boton-watchlist">
+
+                            Crear WatchList
+
+                        </a>
+                    }
+                    else
+                    {
+                        <p>
+                            Esta película ya está en todas tus WatchLists.
+                        </p>
+
+                        <a asp-controller="WatchList"
+                           asp-action="Index"
+                           class="boton-watchlist">
+
+                            Ver mis WatchLists
+
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALIFICACIONES -->
+
+    <section class="seccion-calificaciones">
+
+        @{
+            ViewData["PeliculaId"] =
+                Model.PeliculaId;
+        }
+
+        <partial name="~/Views/Calificacion/_FormularioCalificacion.cshtml"
+                 model="calificaciones"
+                 view-data="ViewData" />
+
+    </section>
+
+</div>

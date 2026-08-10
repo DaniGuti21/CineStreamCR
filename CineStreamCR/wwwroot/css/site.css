@@ -563,4 +563,299 @@ body {
     .boton-eliminar {
         width: 100%;
     }
+    /*DETALLE DE PELÍCULA*/
+
+    .contenedor-detalle-pelicula,
+    .contenedor-perfil-persona {
+        width: 90%;
+        max-width: 1150px;
+        margin: 35px auto 60px;
+    }
+
+    .enlace-volver {
+        display: inline-block;
+        margin-bottom: 22px;
+        color: #cccccc;
+        text-decoration: none;
+    }
+
+        .enlace-volver:hover,
+        .enlace-persona:hover {
+            color: #e50914;
+        }
+
+    .detalle-pelicula {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 35px;
+        padding: 30px;
+        border-radius: 10px;
+        background-color: #1d1d1d;
+    }
+
+    .detalle-poster {
+        min-height: 450px;
+        overflow: hidden;
+        border-radius: 7px;
+        background-color: #333333;
+    }
+
+        .detalle-poster img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+    .poster-placeholder {
+        height: 100%;
+        min-height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: #444444;
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .detalle-informacion h1 {
+        margin-bottom: 18px;
+        font-size: 38px;
+    }
+
+    .detalle-sinopsis {
+        color: #cccccc;
+        line-height: 1.7;
+    }
+
+    .detalle-datos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 22px 0;
+        color: #dddddd;
+    }
+
+    .enlace-persona {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .etiqueta-genero {
+        display: inline-block;
+        margin: 4px;
+        padding: 5px 10px;
+        border-radius: 15px;
+        background-color: #333333;
+        color: #dddddd;
+        font-size: 13px;
+    }
+
+    .lista-actores-detalle {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .actor-detalle {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 12px;
+        border-radius: 5px;
+        background-color: #292929;
+        color: white;
+        text-decoration: none;
+    }
+
+        .actor-detalle:hover {
+            background-color: #3a3a3a;
+        }
+
+        .actor-detalle small {
+            color: #999999;
+        }
+
+    .acciones-detalle {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 28px;
+    }
+
+    .boton-reproducir,
+    .boton-watchlist {
+        display: inline-block;
+        width: fit-content;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #e50914;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .boton-reproducir:hover,
+        .boton-watchlist:hover {
+            background-color: #c40812;
+            color: white;
+        }
+
+    .watchlist-detalle {
+        padding: 18px;
+        border-radius: 7px;
+        background-color: #252525;
+    }
+
+        .watchlist-detalle form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .watchlist-detalle label {
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .watchlist-detalle select {
+            min-width: 230px;
+            padding: 10px;
+            border: 1px solid #444444;
+            border-radius: 5px;
+            background-color: #292929;
+            color: white;
+        }
+
+    .seccion-calificaciones {
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 10px;
+        background-color: #1d1d1d;
+    }
+    /*PERFILES ACTOR / DIRECTOR*/
+
+    .perfil-persona {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 30px;
+        padding: 30px;
+        border-radius: 10px;
+        background-color: #1d1d1d;
+    }
+
+    .perfil-foto {
+        min-height: 330px;
+        overflow: hidden;
+        border-radius: 8px;
+        background-color: #333333;
+    }
+
+        .perfil-foto img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+    .foto-placeholder {
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .tipo-perfil {
+        color: #e50914;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .perfil-informacion h1 {
+        margin: 8px 0 22px;
+        font-size: 38px;
+    }
+
+    .perfil-informacion p {
+        color: #cccccc;
+    }
+
+    .perfil-informacion h3 {
+        margin-top: 25px;
+    }
+
+    .biografia {
+        max-width: 800px;
+        line-height: 1.7;
+    }
+
+    .peliculas-persona {
+        margin-top: 35px;
+    }
+
+        .peliculas-persona h2 {
+            margin-bottom: 20px;
+        }
+
+    .poster-imagen {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+    .boton-ver-detalle {
+        display: block;
+        width: 100%;
+        margin-top: 14px;
+        padding: 10px;
+        border-radius: 4px;
+        background-color: #e50914;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+    }
+
+        .boton-ver-detalle:hover {
+            background-color: #c40812;
+            color: white;
+        }
+
+    .sin-resultados {
+        grid-column: 1 / -1;
+        padding: 25px;
+        color: #cccccc;
+        text-align: center;
+    }
+
+    .cargando-resultados {
+        opacity: 0.6;
+        transition: opacity 0.15s ease;
+    }
+
+    /*RESPONSIVE*/
+    @media (max-width: 800px) {
+
+        .detalle-pelicula,
+        .perfil-persona {
+            grid-template-columns: 1fr;
+        }
+
+        .detalle-poster {
+            max-width: 320px;
+            min-height: 400px;
+        }
+
+        .perfil-foto {
+            max-width: 260px;
+        }
+    }
 }

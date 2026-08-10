@@ -98,5 +98,23 @@ namespace CineStreamCR.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        [HttpGet]
+        public async Task<IActionResult> Perfil(int id)
+        {
+            if (HttpContext.Session.GetInt32("UsuarioId") == null)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+
+            Director? director =
+                await _directorService.ObtenerPorId(id);
+
+            if (director == null)
+            {
+                return NotFound();
+            }
+
+            return View(director);
+        }
     }
 }

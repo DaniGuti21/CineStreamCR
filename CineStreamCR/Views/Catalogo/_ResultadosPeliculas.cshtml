@@ -1,0 +1,65 @@
+﻿@model List<CineStreamCR.DAL.Models.Pelicula>
+
+<div class="lista-peliculas">
+
+    @foreach (var pelicula in Model)
+    {
+        <div class="pelicula">
+
+            <div class="poster-pelicula">
+
+                @if (!string.IsNullOrWhiteSpace(
+                    pelicula.PosterUrl))
+                {
+                    <img src="@pelicula.PosterUrl"
+                         alt="Poster de @pelicula.Titulo"
+                         class="poster-imagen" />
+                }
+                else
+                {
+                    <span>
+                        @pelicula.Titulo
+                    </span>
+                }
+
+            </div>
+
+            <h3>
+                @pelicula.Titulo
+            </h3>
+
+            <p>
+                Año: @pelicula.Anio
+            </p>
+
+            <p>
+                Duración:
+                @pelicula.DuracionMinutos minutos
+            </p>
+
+            <p>
+                Calificación:
+                @pelicula.Calificacion
+            </p>
+
+            <a asp-controller="Catalogo"
+               asp-action="Detalle"
+               asp-route-id="@pelicula.PeliculaId"
+               class="boton-ver-detalle">
+
+                Ver detalle
+
+            </a>
+
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p class="sin-resultados">
+            No se encontraron películas
+            con esos filtros.
+        </p>
+    }
+
+</div>

@@ -4,82 +4,256 @@
     ViewData["Title"] = "Catálogo";
 }
 
-<div class="contenedor-catalogo">
+<h1>Catálogo de películas</h1>
 
-    <h1>Catálogo de películas</h1>
+<form method="get"
+      asp-action="Index"
+      asp-controller="Catalogo"
+      class="filtros-catalogo"
+      id="formFiltrosCatalogo">
 
-    <form method="get" asp-action="Index" class="filtros-catalogo">
+    <!-- BUSCADOR -->
+    <input type="text"
+           name="texto"
+           id="buscadorPeliculas"
+           value="@ViewBag.TextoActual"
+           placeholder="Buscar película..."
+           autocomplete="off" />
 
-        <input type="text"
-               name="texto"
-               value="@ViewBag.TextoActual"
-               placeholder="Buscar película..." />
+    <!-- GÉNERO -->
+    <select name="generoId"
+            id="filtroGenero">
 
-        <select name="generoId">
-            <option value="">Todos los géneros</option>
-            @foreach (var genero in (List<CineStreamCR.DAL.Models.Genero>)ViewBag.Generos)
-            {
-                <option value="@genero.GeneroId" selected="@(ViewBag.GeneroActual == genero.GeneroId)">
-                    @genero.Nombre
-                </option>
-            }
-        </select>
+        <option value="">
+            Todos los géneros
+        </option>
 
-        <select name="anio">
-            <option value="">Todos los años</option>
-            @foreach (var anio in (List<int>)ViewBag.Anios)
-            {
-                <option value="@anio" selected="@(ViewBag.AnioActual == anio)">
-                    @anio
-                </option>
-            }
-        </select>
-
-        <select name="orden">
-            <option value="titulo_asc" selected="@(ViewBag.OrdenActual == "titulo_asc" || ViewBag.OrdenActual == null)">Título (A-Z)</option>
-            <option value="titulo_desc" selected="@(ViewBag.OrdenActual == "titulo_desc")">Título (Z-A)</option>
-            <option value="anio_asc" selected="@(ViewBag.OrdenActual == "anio_asc")">Año (menor a mayor)</option>
-            <option value="anio_desc" selected="@(ViewBag.OrdenActual == "anio_desc")">Año (mayor a menor)</option>
-            <option value="calificacion_asc" selected="@(ViewBag.OrdenActual == "calificacion_asc")">Calificación (menor a mayor)</option>
-            <option value="calificacion_desc" selected="@(ViewBag.OrdenActual == "calificacion_desc")">Calificación (mayor a menor)</option>
-        </select>
-
-        <button type="submit" class="btn btn-primary">Filtrar</button>
-        <a asp-controller="Catalogo" asp-action="Index" class="btn btn-outline-secondary">Restablecer</a>
-    </form>
-
-    <div class="lista-peliculas">
-
-        @foreach (var pelicula in Model)
+        @foreach (var genero in
+            (List<CineStreamCR.DAL.Models.Genero>)ViewBag.Generos)
         {
-            <div class="pelicula">
+            <option value="@genero.GeneroId"
+                    selected="@(ViewBag.GeneroActual == genero.GeneroId)">
 
-                <div class="poster-pelicula">
-                    @pelicula.Titulo
-                </div>
+                @genero.Nombre
 
-                <h3>@pelicula.Titulo</h3>
-
-                <p>Año: @pelicula.Anio</p>
-
-                <p>Duración: @pelicula.DuracionMinutos minutos</p>
-
-                <p>Calificación: @pelicula.Calificacion</p>
-
-                <a asp-controller="Catalogo"
-                   asp-action="Detalle"
-                   asp-route-id="@pelicula.PeliculaId">
-                    <button>Ver detalle</button>
-                </a>
-
-            </div>
+            </option>
         }
 
-        @if (!Model.Any())
+    </select>
+
+    <!-- AÑO -->
+    <select name="anio"
+            id="filtroAnio">
+
+        <option value="">
+            Todos los años
+        </option>
+
+        @foreach (var anio in (List<int>)ViewBag.Anios)
         {
-            <p>No se encontraron películas con esos filtros.</p>
+            <option value="@anio"
+                    selected="@(ViewBag.AnioActual == anio)">
+
+                @anio
+
+            </option>
         }
 
-    </div>
+    </select>
+
+    <!-- ORDEN -->
+    <select name="orden"
+            id="filtroOrden">
+
+        <option value="titulo_asc"
+                selected="@(ViewBag.OrdenActual == "titulo_asc" || ViewBag.OrdenActual == null)">
+
+            Título (A-Z)
+
+        </option>
+
+        <option value="titulo_desc"
+                selected="@(ViewBag.OrdenActual == "titulo_desc")">
+
+            Título (Z-A)
+
+        </option>
+
+        <option value="anio_asc"
+                selected="@(ViewBag.OrdenActual == "anio_asc")">
+
+            Año (menor a mayor)
+
+        </option>
+
+        <option value="anio_desc"
+                selected="@(ViewBag.OrdenActual == "anio_desc")">
+
+            Año (mayor a menor)
+
+        </option>
+
+        <option value="calificacion_asc"
+                selected="@(ViewBag.OrdenActual == "calificacion_asc")">
+
+            Calificación (menor a mayor)
+
+        </option>
+
+        <option value="calificacion_desc"
+                selected="@(ViewBag.OrdenActual == "calificacion_desc")">
+
+            Calificación (mayor a menor)
+
+        </option>
+
+    </select>
+
+    <!-- BOTONES -->
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Filtrar
+
+    </button>
+
+    <a asp-controller="Catalogo"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+
+        Restablecer
+
+    </a>
+
+</form>
+
+<div id="resultadosPeliculas">
+
+    <partial name="_ResultadosPeliculas"
+             model="Model" />
 
 </div>
+
+@section Scripts {
+
+    <script>
+
+        (() => {
+
+            const formulario =
+                document.getElementById(
+                    "formFiltrosCatalogo"
+                );
+
+            const buscador =
+                document.getElementById(
+                    "buscadorPeliculas"
+                );
+
+            const resultados =
+                document.getElementById(
+                    "resultadosPeliculas"
+                );
+
+            let temporizador;
+
+
+            async function buscarEnTiempoReal()
+            {
+                const parametros =
+                    new URLSearchParams(
+                        new FormData(formulario)
+                    );
+
+                const url =
+                    '@Url.Action("Index", "Catalogo")'
+                    + '?'
+                    + parametros.toString();
+
+
+                resultados.classList.add(
+                    "cargando-resultados"
+                );
+
+
+                try
+                {
+                    const respuesta =
+                        await fetch(
+                            url,
+                            {
+                                headers:
+                                {
+                                    "X-Requested-With":
+                                        "XMLHttpRequest"
+                                }
+                            }
+                        );
+
+
+                    if (!respuesta.ok)
+                    {
+                        throw new Error(
+                            "No se pudieron cargar los resultados."
+                        );
+                    }
+
+
+                    resultados.innerHTML =
+                        await respuesta.text();
+                }
+                catch (error)
+                {
+                    console.error(
+                        "Error en el buscador:",
+                        error
+                    );
+                }
+                finally
+                {
+                    resultados.classList.remove(
+                        "cargando-resultados"
+                    );
+                }
+            }
+
+
+            buscador.addEventListener(
+                "input",
+                () =>
+                {
+                    clearTimeout(
+                        temporizador
+                    );
+
+                    temporizador =
+                        setTimeout(
+                            buscarEnTiempoReal,
+                            300
+                        );
+                }
+            );
+
+
+
+            document
+                .querySelectorAll(
+                    "#filtroGenero, #filtroAnio, #filtroOrden"
+                )
+                .forEach(
+                    control =>
+                    {
+                        control.addEventListener(
+                            "change",
+                            buscarEnTiempoReal
+                        );
+                    }
+                );
+
+
+        })();
+
+    </script>
+
+}

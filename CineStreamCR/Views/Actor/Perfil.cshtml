@@ -1,0 +1,148 @@
+﻿@model CineStreamCR.DAL.Models.Actor
+
+@{
+    ViewData["Title"] =
+        "Perfil de " + Model.Nombre;
+}
+
+<div class="contenedor-perfil-persona">
+
+    <a asp-controller="Catalogo"
+       asp-action="Index"
+       class="enlace-volver">
+
+        ← Volver al catálogo
+
+    </a>
+
+    <section class="perfil-persona">
+
+        <!-- FOTO -->
+
+        <div class="perfil-foto">
+
+            @if (!string.IsNullOrWhiteSpace(Model.FotoUrl))
+            {
+                <img src="@Model.FotoUrl"
+                     alt="Foto de @Model.Nombre" />
+            }
+            else
+            {
+                <div class="foto-placeholder">
+                    Sin foto
+                </div>
+            }
+
+        </div>
+
+        <!-- INFORMACIÓN -->
+
+        <div class="perfil-informacion">
+
+            <span class="tipo-perfil">
+                ACTOR
+            </span>
+
+            <h1>
+                @Model.Nombre
+            </h1>
+
+            <p>
+                <strong>Nacionalidad:</strong>
+                @Model.Nacionalidad
+            </p>
+
+            <p>
+                <strong>Fecha de nacimiento:</strong>
+                @Model.FechaNacimiento.ToString("dd/MM/yyyy")
+            </p>
+
+            <h3>Biografía</h3>
+
+            <p class="biografia">
+                @Model.Biografia
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- PELÍCULAS -->
+
+    <section class="peliculas-persona">
+
+        <h2>
+            Películas en las que participa
+        </h2>
+
+        @if (Model.ActorPeliculas.Any())
+        {
+            <div class="lista-peliculas">
+
+                @foreach (var ap in Model.ActorPeliculas)
+                {
+                    if (ap.Pelicula != null)
+                    {
+                        <div class="pelicula">
+
+                            <div class="poster-pelicula">
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                    ap.Pelicula.PosterUrl))
+                                {
+                                    <img src="@ap.Pelicula.PosterUrl"
+                                         alt="Poster de @ap.Pelicula.Titulo"
+                                         class="poster-imagen" />
+                                }
+                                else
+                                {
+                                    <span>
+                                        @ap.Pelicula.Titulo
+                                    </span>
+                                }
+
+                            </div>
+
+                            <h3>
+                                @ap.Pelicula.Titulo
+                            </h3>
+
+                            <p>
+                                Año: @ap.Pelicula.Anio
+                            </p>
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                ap.Personaje))
+                            {
+                                <p>
+                                    Personaje:
+                                    @ap.Personaje
+                                </p>
+                            }
+
+                            <a asp-controller="Catalogo"
+                               asp-action="Detalle"
+                               asp-route-id="@ap.Pelicula.PeliculaId"
+                               class="boton-ver-detalle">
+
+                                Ver película
+
+                            </a>
+
+                        </div>
+                    }
+                }
+
+            </div>
+        }
+        else
+        {
+            <p>
+                Este actor todavía no tiene
+                películas registradas.
+            </p>
+        }
+
+    </section>
+
+</div>
