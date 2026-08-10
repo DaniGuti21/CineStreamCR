@@ -51,6 +51,17 @@
 
             </a>
 
+            @if (!string.IsNullOrWhiteSpace(pelicula.VideoUrl))
+            {
+                <button type="button"
+                        class="boton-mini-reproductor"
+                        data-mini-reproductor="@pelicula.PeliculaId">
+
+                    ▶ Reproducir aquí
+
+                </button>
+            }
+
         </div>
     }
 

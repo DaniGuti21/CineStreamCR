@@ -170,6 +170,17 @@
 
                 </a>
 
+                @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+                {
+                    <button type="button"
+                            class="boton-mini-reproductor"
+                            data-mini-reproductor="@Model.PeliculaId">
+
+                        ▶ Reproducir aquí
+
+                    </button>
+                }
+
                 <!-- WATCHLIST -->
 
                 <div class="watchlist-detalle">

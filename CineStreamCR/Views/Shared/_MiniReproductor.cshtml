@@ -1,0 +1,78 @@
+@model CineStreamCR.DAL.Dtos.MiniReproductorDto
+
+<div class="mini-reproductor" data-pelicula-id="@Model.PeliculaId">
+
+    <div class="mini-reproductor-encabezado">
+
+        <div class="mini-reproductor-info">
+
+            <strong class="mini-reproductor-titulo">@Model.Titulo</strong>
+
+            <span class="mini-reproductor-datos">
+                @Model.Anio · @Model.DuracionMinutos min
+                @if (!string.IsNullOrWhiteSpace(Model.DirectorNombre))
+                {
+                    <text>· @Model.DirectorNombre</text>
+                }
+            </span>
+
+        </div>
+
+        <button type="button"
+                class="mini-reproductor-cerrar"
+                data-accion="cerrar"
+                title="Cerrar mini reproductor"
+                aria-label="Cerrar mini reproductor">
+            ✕
+        </button>
+
+    </div>
+
+    <video class="mini-reproductor-video"
+           data-video
+           preload="metadata"
+           poster="@Model.PosterUrl"
+           playsinline>
+        <source src="@Model.VideoUrl" type="video/mp4" />
+        Tu navegador no soporta la reproducción de video.
+    </video>
+
+    <input type="range"
+           class="mini-reproductor-progreso"
+           data-progreso
+           value="0"
+           min="0"
+           max="100"
+           step="0.1"
+           aria-label="Progreso del video" />
+
+    <div class="mini-reproductor-controles">
+
+        <button type="button" data-accion="retroceder" title="Retroceder 10 segundos">⏪</button>
+
+        <button type="button" data-accion="reproducir" class="mini-reproductor-play" title="Reproducir o pausar">▶</button>
+
+        <button type="button" data-accion="avanzar" title="Avanzar 10 segundos">⏩</button>
+
+        <span class="mini-reproductor-tiempo">
+            <span data-tiempo-actual>00:00</span> / <span data-tiempo-total>00:00</span>
+        </span>
+
+        <input type="range"
+               class="mini-reproductor-volumen"
+               data-volumen
+               min="0"
+               max="1"
+               step="0.05"
+               value="1"
+               aria-label="Volumen" />
+
+        <a class="mini-reproductor-expandir"
+           asp-controller="Reproductor"
+           asp-action="Ver"
+           asp-route-id="@Model.PeliculaId"
+           title="Ver en pantalla completa">⛶</a>
+
+    </div>
+
+</div>

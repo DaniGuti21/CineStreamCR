@@ -1,4 +1,5 @@
-﻿using CineStreamCR.DAL.Models;
+﻿using CineStreamCR.DAL.Dtos;
+using CineStreamCR.DAL.Models;
 using CineStreamCR.DAL.Repositories;
 
 namespace CineStreamCR.BLL.Services
@@ -34,6 +35,11 @@ namespace CineStreamCR.BLL.Services
         public async Task<Pelicula?> ObtenerPorId(int id)
         {
             return await _peliculaRepository.ObtenerPorId(id);
+        }
+
+        public async Task<MiniReproductorDto?> ObtenerParaMiniReproductor(int id)
+        {
+            return await _peliculaRepository.ObtenerParaMiniReproductor(id);
         }
 
         public async Task<Pelicula?> ObtenerAnterior(int peliculaIdActual)

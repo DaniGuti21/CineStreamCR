@@ -1,4 +1,5 @@
 ﻿using CineStreamCR.DAL.Data;
+using CineStreamCR.DAL.Dtos;
 using CineStreamCR.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -82,6 +83,23 @@ namespace CineStreamCR.DAL.Repositories
                 .Include(p => p.ActorPeliculas)
                     .ThenInclude(ap => ap.Actor)
                 .FirstOrDefaultAsync(p => p.PeliculaId == id);
+        }
+
+        public async Task<MiniReproductorDto?> ObtenerParaMiniReproductor(int id)
+        {
+            return await _context.Peliculas
+                .Where(p => p.PeliculaId == id)
+                .Select(p => new MiniReproductorDto
+                {
+                    PeliculaId = p.PeliculaId,
+                    Titulo = p.Titulo,
+                    PosterUrl = p.PosterUrl,
+                    VideoUrl = p.VideoUrl,
+                    Anio = p.Anio,
+                    DuracionMinutos = p.DuracionMinutos,
+                    DirectorNombre = p.Director != null ? p.Director.Nombre : ""
+                })
+                .FirstOrDefaultAsync();
         }
 
         public async Task<Pelicula?> ObtenerAnterior(int peliculaIdActual)

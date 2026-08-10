@@ -34,5 +34,22 @@ namespace CineStreamCR.Controllers
 
             return View(vm);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Mini(int id)
+        {
+            if (HttpContext.Session.GetInt32("UsuarioId") == null)
+                return Unauthorized();
+
+            var pelicula = await _peliculaService.ObtenerParaMiniReproductor(id);
+
+            if (pelicula == null)
+                return NotFound();
+
+            if (string.IsNullOrWhiteSpace(pelicula.VideoUrl))
+                return NotFound();
+
+            return PartialView("_MiniReproductor", pelicula);
+        }
     }
 }
