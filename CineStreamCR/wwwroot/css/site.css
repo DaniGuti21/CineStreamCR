@@ -563,6 +563,7 @@ body {
     .boton-eliminar {
         width: 100%;
     }
+}
     /*DETALLE DE PELÍCULA*/
 
     .contenedor-detalle-pelicula,
@@ -858,4 +859,4 @@ body {
             max-width: 260px;
         }
     }
-}
+

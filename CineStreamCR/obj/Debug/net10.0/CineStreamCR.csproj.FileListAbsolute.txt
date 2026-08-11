@@ -384,7 +384,6 @@ C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
 C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\scopedcss\bundle\CineStreamCR.styles.css
 C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\scopedcss\projectbundle\CineStreamCR.bundle.scp.css
-C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\xlduz5nna0-{0}-fm1zbwzc5w-fm1zbwzc5w.gz
 C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\azsqej84zz-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\iq1nm8q5et-{0}-fr7q2aak1r-fr7q2aak1r.gz
 C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\a26yewvfe6-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -691,3 +690,11 @@ C:\Users\sofis\source\repos\CineStreamCR\CineStreamCR\obj\Debug\net10.0\refint\C
 C:\Users\sofis\source\repos\CineStreamCR\CineStreamCR\obj\Debug\net10.0\CineStreamCR.pdb
 C:\Users\sofis\source\repos\CineStreamCR\CineStreamCR\obj\Debug\net10.0\CineStreamCR.genruntimeconfig.cache
 C:\Users\sofis\source\repos\CineStreamCR\CineStreamCR\obj\Debug\net10.0\ref\CineStreamCR.dll
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\o9axatm47p-{0}-yivigcxvd8-yivigcxvd8.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\uvcb3cyuxa-{0}-2i4ovqoqw2-2i4ovqoqw2.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\hm6hgvw12l-{0}-id3aw1yhp7-id3aw1yhp7.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\eq5svxk4gq-{0}-2d0ztz29k2-2d0ztz29k2.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\cx78f14t9v-{0}-wdjzi6r49j-wdjzi6r49j.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\3nfo9d7fc6-{0}-j8fc13qria-j8fc13qria.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\86jay9uncb-{0}-jajqrx00l4-jajqrx00l4.gz
+C:\GitHub\CineStreamCR\CineStreamCR\obj\Debug\net10.0\compressed\xlduz5nna0-{0}-pr6iyh8qdz-pr6iyh8qdz.gz

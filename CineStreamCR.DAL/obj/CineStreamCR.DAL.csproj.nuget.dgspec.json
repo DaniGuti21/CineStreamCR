@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\sofis\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj": {}
+    "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\sofis\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj": {
+    "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\sofis\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj",
+        "projectUniqueName": "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj",
         "projectName": "CineStreamCR.DAL",
-        "projectPath": "C:\\Users\\sofis\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj",
-        "packagesPath": "C:\\Users\\sofis\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\sofis\\source\\repos\\CineStreamCR\\CineStreamCR.DAL\\obj\\",
+        "projectPath": "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\CineStreamCR.DAL.csproj",
+        "packagesPath": "C:\\Users\\david\\.nuget\\packages\\",
+        "outputPath": "C:\\GitHub\\CineStreamCR\\CineStreamCR.DAL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\sofis\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\david\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
